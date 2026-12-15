@@ -278,6 +278,65 @@
     color: #FFFDFA;
     border-color: var(--primary);
   }
+  .day-pill.has-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .day-pill.has-menu::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+  }
+  .day-pill.active.has-menu::after {
+    background: #F5DFB0;
+  }
+  .smart-suggestion-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 7px 11px;
+    background: #FAF6EE;
+    border: 1px dashed #DDD2C0;
+    border-radius: 9px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .smart-suggestion-btn {
+    background: #FFFFFF;
+    border: 1px solid #D8CEBE;
+    color: var(--primary);
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: all 0.15s;
+  }
+  .smart-suggestion-btn:hover {
+    background: var(--primary);
+    color: #FFFDFA;
+    border-color: var(--primary);
+  }
+  .smart-toast {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #EDF4EE;
+    border: 1px solid #C5DAC7;
+    color: #2E4735;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
 
   .week-banner {
     display: flex;
@@ -1467,51 +1526,21 @@
           <button type="button" class="day-pill" data-day="Събота" onclick="selectDay('Събота')">Събота</button>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 10px; padding: 8px 10px; background: #FAF6EE; border: 1px solid #E5DCCD; border-radius: 10px;">
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <span style="font-size: 11px; color: #6E6257; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;">⚡ Действия за деня:</span>
-            
-            <!-- Move current menu to another day -->
-            <select id="move-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #8C2318; border-color: #D8B4AF; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="handleDayTransfer('move', this.value)">
-              <option value="">📦 Премести в друг ден...</option>
-              <option value="Понеделник">Премести в Понеделник</option>
-              <option value="Вторник">Премести във Вторник</option>
-              <option value="Сряда">Премести в Сряда</option>
-              <option value="Четвъртък">Премести в Четвъртък</option>
-              <option value="Петък">Премести в Петък</option>
-              <option value="Събота">Премести в Събота</option>
-            </select>
-
-            <!-- Duplicate current menu to another day -->
-            <select id="copy-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #3D5A45; border-color: #C3D4C6; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="handleDayTransfer('copy', this.value)">
-              <option value="">📑 Копирай в друг ден...</option>
-              <option value="Понеделник">Копирай в Понеделник</option>
-              <option value="Вторник">Копирай във Вторник</option>
-              <option value="Сряда">Копирай в Сряда</option>
-              <option value="Четвъртък">Копирай в Четвъртък</option>
-              <option value="Петък">Копирай в Петък</option>
-              <option value="Събота">Копирай в Събота</option>
-            </select>
-          </div>
-
-          <!-- Copy from another day -->
-          <div>
-            <select id="copy-from-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #221C18; border-color: #DED4C5; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="copyMenuFromDay(this.value)">
-              <option value="">📥 Зареди от друг ден...</option>
-              <option value="Понеделник">от Понеделник</option>
-              <option value="Вторник">от Вторник</option>
-              <option value="Сряда">от Сряда</option>
-              <option value="Четвъртък">от Четвъртък</option>
-              <option value="Петък">от Петък</option>
-              <option value="Събота">от Събота</option>
-            </select>
-          </div>
-        </div>
+        <!-- Whisper-quiet suggestion shown ONLY when active day is empty -->
+        <div id="empty-day-suggestion" class="smart-suggestion-bar"></div>
+        <div id="smart-day-toast" class="smart-toast"></div>
 
         <div class="row-grid-3" style="margin-top: 10px;">
           <div>
-            <label class="input-label">Избран ден</label>
-            <input type="text" id="cfg-day" class="input-text" value="Понеделник" readonly style="background: #F2ECE1; color: #221C18; cursor: default; font-weight: 700;">
+            <label class="input-label" title="Смяната на деня тук мести написаните ястия автоматично">Ден на менюто</label>
+            <select id="cfg-day" class="input-text" onchange="onSmartDayMove(this.value)" style="background: #F2ECE1; color: #221C18; cursor: pointer; font-weight: 700;">
+              <option value="Понеделник">Понеделник</option>
+              <option value="Вторник">Вторник</option>
+              <option value="Сряда">Сряда</option>
+              <option value="Четвъртък">Четвъртък</option>
+              <option value="Петък">Петък</option>
+              <option value="Събота">Събота</option>
+            </select>
           </div>
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -2121,11 +2150,123 @@
     saveMenuDataOnly();
   }
 
+  function dayHasDishes(m) {
+    if (!m) return false;
+    return ['soups', 'salads', 'mains', 'pizzas'].some(cat =>
+      Array.isArray(m[cat]) && m[cat].some(it => it && it.name && it.name.trim() !== '')
+    );
+  }
+
+  function updateDayPillDots() {
+    document.querySelectorAll('.day-pill').forEach(btn => {
+      const bDay = btn.getAttribute('data-day') || btn.textContent.trim();
+      btn.classList.toggle('has-menu', dayHasDishes(weeklyData[bDay]));
+    });
+  }
+
+  let smartToastTimer = null;
+  function showSmartToast(msg) {
+    const el = document.getElementById('smart-day-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    if (smartToastTimer) clearTimeout(smartToastTimer);
+    smartToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+  }
+
+  function updateEmptyDaySuggestion() {
+    const bar = document.getElementById('empty-day-suggestion');
+    if (!bar) return;
+
+    // Hide completely if current day already has dishes
+    if (dayHasDishes(menu)) {
+      bar.style.display = 'none';
+      return;
+    }
+
+    // Find filled days, prioritizing the previous day in the week
+    const curIdx = daysList.indexOf(currentActiveDay);
+    const orderedCandidates = [];
+    for (let offset = 1; offset < daysList.length; offset++) {
+      const prevIdx = (curIdx - offset + daysList.length) % daysList.length;
+      const d = daysList[prevIdx];
+      if (d !== currentActiveDay && dayHasDishes(weeklyData[d])) {
+        orderedCandidates.push(d);
+      }
+    }
+
+    if (orderedCandidates.length === 0) {
+      bar.style.display = 'none';
+      return;
+    }
+
+    const topChoices = orderedCandidates.slice(0, 2);
+    const buttonsHtml = topChoices.map(d =>
+      `<button type="button" class="smart-suggestion-btn" onclick="quickLoadFromDay('${d}')">↩ Зареди от ${d}</button>`
+    ).join(' ');
+
+    bar.innerHTML = `<span>Празен ден</span><div style="display:flex;gap:6px;flex-wrap:wrap;">${buttonsHtml}</div>`;
+    bar.style.display = 'flex';
+  }
+
+  function quickLoadFromDay(sourceDay) {
+    if (!sourceDay || !weeklyData[sourceDay]) return;
+    const src = weeklyData[sourceDay];
+    menu.soups = JSON.parse(JSON.stringify(src.soups || []));
+    menu.salads = JSON.parse(JSON.stringify(src.salads || []));
+    menu.mains = JSON.parse(JSON.stringify(src.mains || []));
+    menu.pizzas = JSON.parse(JSON.stringify(src.pizzas || []));
+    if (src.time) menu.time = src.time;
+    menu.day = currentActiveDay;
+    if (!menu.date) menu.date = getWeeklyDateForDay(currentActiveDay);
+    saveMenuDataOnly();
+    renderEditor();
+    renderPrintPreview();
+    showSmartToast(`✅ Ястията от ${sourceDay} са заредени в ${currentActiveDay}`);
+  }
+
+  function onSmartDayMove(targetDay) {
+    if (!targetDay || targetDay === currentActiveDay) return;
+
+    // If current day has no dishes, simply switch to targetDay
+    if (!dayHasDishes(menu)) {
+      selectDay(targetDay);
+      return;
+    }
+
+    // If targetDay already has dishes, ask gently before overwriting
+    if (dayHasDishes(weeklyData[targetDay])) {
+      if (!confirm(`В ${targetDay} вече има въведени ястия. Да ги заменя ли с ястията от ${currentActiveDay}?`)) {
+        const sel = document.getElementById('cfg-day');
+        if (sel) sel.value = currentActiveDay;
+        return;
+      }
+    }
+
+    const fromDay = currentActiveDay;
+    const snapshot = JSON.parse(JSON.stringify(menu));
+    snapshot.day = targetDay;
+    snapshot.date = getWeeklyDateForDay(targetDay);
+    weeklyData[targetDay] = snapshot;
+
+    // Clear old day cleanly
+    const blankDay = JSON.parse(JSON.stringify(defaultMenu));
+    blankDay.day = fromDay;
+    blankDay.date = getWeeklyDateForDay(fromDay);
+    weeklyData[fromDay] = blankDay;
+
+    localStorage.setItem('pizza_italia_weekly_menus', JSON.stringify(weeklyData));
+    selectDay(targetDay, true);
+    showSmartToast(`✅ Менюто е преместено автоматично от ${fromDay} в ${targetDay}`);
+  }
+
   function saveMenuDataOnly() {
     menu.day = currentActiveDay;
     weeklyData[currentActiveDay] = menu;
     localStorage.setItem('pizza_italia_weekly_menus', JSON.stringify(weeklyData));
     localStorage.setItem('pizza_italia_lunch_menu', JSON.stringify(menu));
+    updateDayPillDots();
+    updateEmptyDaySuggestion();
   }
 
   function selectDay(dayName, skipSync = false) {
