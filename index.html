@@ -1112,6 +1112,201 @@
     vertical-align: middle;
     margin-left: 4px;
   }
+
+  /* Social & Story Studio Modal */
+  #social-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 8, 16, 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 14px;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  #social-modal.open {
+    display: flex;
+  }
+  .social-modal-card {
+    width: 100%;
+    max-width: 500px;
+    background: #141b2d;
+    border: 1px solid #2b3856;
+    border-radius: 18px;
+    padding: 16px;
+    margin: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    color: #f8fafc;
+  }
+  .social-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .social-modal-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .social-close-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .social-close-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    color: #fff;
+  }
+  .social-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+    background: #0d1322;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid #232d45;
+  }
+  .social-tab-btn {
+    padding: 9px 10px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #94a3b8;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .social-tab-btn.active {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+  }
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .theme-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 11px;
+    background: #1a233a;
+    border: 1.5px solid #2a3756;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: left;
+  }
+  .theme-pill:hover {
+    border-color: #f59e0b;
+  }
+  .theme-pill.active {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.14);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4);
+  }
+  .theme-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+  .story-preview-wrap {
+    display: flex;
+    justify-content: center;
+    background: #0a0f1c;
+    border: 1px solid #232d45;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  #story-preview-canvas {
+    width: 100%;
+    max-width: 245px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .social-text-area {
+    width: 100%;
+    min-height: 270px;
+    background: #0d1322;
+    color: #f1f5f9;
+    border: 1px solid #2a3756;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.55;
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+  .social-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn-viber {
+    background: #7360f2;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn-whatsapp {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .social-modal-card .btn-primary {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .copy-feedback {
+    display: none;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #34d399;
+    margin-top: 8px;
+  }
+  @media print {
+    #social-modal { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1394,12 +1589,77 @@
     <button class="btn-secondary" onclick="resetDefaults()" title="Зареди примерно меню">
       🔄 Пример
     </button>
-    <button class="btn-secondary" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; font-weight: 700; border: none;" onclick="exportStoryImage()" title="Генерирай готова вертикална снимка за Instagram Story или Facebook">
-      📸 Инстаграм Стори
+    <button class="btn-secondary" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; font-weight: 700; border: none;" onclick="openSocialModal('story')" title="Стори снимка с теми и текст за Viber / WhatsApp / Facebook">
+      📣 Стори / Viber
     </button>
     <button class="btn-primary" onclick="triggerPrint()">
       🖨️ Принтирай
     </button>
+  </div>
+
+  <!-- Social & Story Studio Modal -->
+  <div id="social-modal" onclick="if(event.target === this) closeSocialModal()">
+    <div class="social-modal-card">
+      <div class="social-modal-header">
+        <div class="social-modal-title">📣 Стори &amp; Viber / WhatsApp</div>
+        <button type="button" class="social-close-btn" onclick="closeSocialModal()" title="Затвори">✕</button>
+      </div>
+
+      <div class="social-tabs">
+        <button type="button" id="social-tab-story" class="social-tab-btn active" onclick="switchSocialTab('story')">
+          📸 Стори (Снимка)
+        </button>
+        <button type="button" id="social-tab-text" class="social-tab-btn" onclick="switchSocialTab('text')">
+          💬 Viber / WhatsApp
+        </button>
+      </div>
+
+      <!-- TAB 1: STORY THEMES & PREVIEW -->
+      <div id="social-panel-story">
+        <div class="theme-grid">
+          <button type="button" class="theme-pill" data-theme="dark" onclick="selectStoryTheme('dark')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #0c101c, #ea580c);"></span>
+            <span>🌙 Модерен тъмен</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme="light" onclick="selectStoryTheme('light')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #faf6ef, #b45309);"></span>
+            <span>☀️ Класически светъл</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme="winter" onclick="selectStoryTheme('winter')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #6b0f1a, #d97706);"></span>
+            <span>🎄 Коледен / Зимен</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme="trattoria" onclick="selectStoryTheme('trattoria')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #2b1810, #16a34a);"></span>
+            <span>🇮🇹 Тратория</span>
+          </button>
+        </div>
+
+        <div class="story-preview-wrap">
+          <canvas id="story-preview-canvas" width="1080" height="1920"></canvas>
+        </div>
+
+        <button type="button" class="btn-primary" style="width: 100%; padding: 12px; font-size: 14px;" onclick="exportStoryImage()">
+          📥 Изтегли Стори (HD PNG)
+        </button>
+      </div>
+
+      <!-- TAB 2: VIBER / WHATSAPP / FB TEXT -->
+      <div id="social-panel-text" style="display: none;">
+        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">
+          Готов текст с емоджита за директно изпращане във <strong>Viber</strong>, <strong>WhatsApp</strong> или <strong>Facebook</strong>:
+        </p>
+        <textarea id="social-text-preview" class="social-text-area"></textarea>
+        <button type="button" class="btn-primary" style="width: 100%; padding: 12px; font-size: 14px;" onclick="copySocialText()">
+          📋 Копирай текста
+        </button>
+        <div class="social-actions-row">
+          <button type="button" class="btn-viber" onclick="shareToViber()">💜 Отвори във Viber</button>
+          <button type="button" class="btn-whatsapp" onclick="shareToWhatsApp()">💚 Отвори в WhatsApp</button>
+        </div>
+        <div id="social-copy-feedback" class="copy-feedback">✅ Текстът е копиран! Поставете го във Viber, WhatsApp или Facebook.</div>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -2312,55 +2572,274 @@
     }
   }
 
-  // Export Instagram & Facebook Story Image (1080 x 1920 HD)
-  function exportStoryImage() {
+  // --- SOCIAL STUDIO: MULTI-THEME STORY EXPORTER & VIBER / WHATSAPP TEXT ---
+  let currentStoryTheme = localStorage.getItem('pizza_italia_story_theme') || 'dark';
+
+  const STORY_THEMES = {
+    dark: {
+      bgStops: ['#0c101c', '#121829', '#090d17'],
+      outerBorder: '#c2410c',
+      innerBorder: '#f59e0b',
+      topLabel: '#f59e0b',
+      mainTitle: '#ffffff',
+      subTitle: '#ea580c',
+      subTitleText: 'ОБЕДНО МЕНЮ',
+      badgeBg: '#1e293b',
+      badgeBorder: '#334155',
+      badgeText: '#f8fafc',
+      catTitle: '#f59e0b',
+      catLine: 'rgba(245, 158, 11, 0.4)',
+      itemName: '#ffffff',
+      itemGrams: '#94a3b8',
+      itemPrice: '#38bdf8',
+      itemDesc: '#94a3b8',
+      footerMain: '#f8fafc',
+      footerSub: '#94a3b8',
+      showTricolore: true,
+      snowflakes: false
+    },
+    light: {
+      bgStops: ['#fdfbf7', '#f7f1e6', '#efe5d5'],
+      outerBorder: '#8c2d19',
+      innerBorder: '#c89b3c',
+      topLabel: '#9a3412',
+      mainTitle: '#1e1b18',
+      subTitle: '#b91c1c',
+      subTitleText: 'ОБЕДНО МЕНЮ',
+      badgeBg: '#ffffff',
+      badgeBorder: '#d6c7b2',
+      badgeText: '#292524',
+      catTitle: '#9a3412',
+      catLine: 'rgba(154, 52, 18, 0.35)',
+      itemName: '#1c1917',
+      itemGrams: '#78716c',
+      itemPrice: '#b91c1c',
+      itemDesc: '#57534e',
+      footerMain: '#292524',
+      footerSub: '#78716c',
+      showTricolore: true,
+      snowflakes: false
+    },
+    winter: {
+      bgStops: ['#4c0a16', '#2c0710', '#13241c'],
+      outerBorder: '#d97706',
+      innerBorder: '#fde68a',
+      topLabel: '#fde68a',
+      mainTitle: '#ffffff',
+      subTitle: '#fbbf24',
+      subTitleText: '❄️ ОБЕДНО МЕНЮ ❄️',
+      badgeBg: 'rgba(255, 255, 255, 0.12)',
+      badgeBorder: '#f59e0b',
+      badgeText: '#fef3c7',
+      catTitle: '#fde68a',
+      catLine: 'rgba(253, 230, 138, 0.45)',
+      itemName: '#ffffff',
+      itemGrams: '#e2e8f0',
+      itemPrice: '#fbbf24',
+      itemDesc: '#cbd5e1',
+      footerMain: '#fef3c7',
+      footerSub: '#d1d5db',
+      showTricolore: false,
+      snowflakes: true
+    },
+    trattoria: {
+      bgStops: ['#241711', '#1c120d', '#140c08'],
+      outerBorder: '#16a34a',
+      innerBorder: '#d97706',
+      topLabel: '#86efac',
+      mainTitle: '#fef3c7',
+      subTitle: '#f97316',
+      subTitleText: 'ОБЕДНО МЕНЮ',
+      badgeBg: '#322017',
+      badgeBorder: '#b45309',
+      badgeText: '#fef3c7',
+      catTitle: '#fbbf24',
+      catLine: 'rgba(251, 191, 36, 0.38)',
+      itemName: '#fffbeb',
+      itemGrams: '#d6c3b3',
+      itemPrice: '#4ade80',
+      itemDesc: '#c7b2a1',
+      footerMain: '#fef3c7',
+      footerSub: '#c7b2a1',
+      showTricolore: true,
+      snowflakes: false
+    }
+  };
+
+  function openSocialModal(defaultTab = 'story') {
     syncInputsToMenu();
-    
-    const canvas = document.createElement('canvas');
+    const modal = document.getElementById('social-modal');
+    if (!modal) return;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    updateThemePillsUI();
+    switchSocialTab(defaultTab);
+  }
+
+  function closeSocialModal() {
+    const modal = document.getElementById('social-modal');
+    if (modal) modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function switchSocialTab(tab) {
+    const isStory = tab === 'story';
+    document.getElementById('social-tab-story').classList.toggle('active', isStory);
+    document.getElementById('social-tab-text').classList.toggle('active', !isStory);
+    document.getElementById('social-panel-story').style.display = isStory ? 'block' : 'none';
+    document.getElementById('social-panel-text').style.display = isStory ? 'none' : 'block';
+
+    if (isStory) {
+      renderStoryPreview();
+    } else {
+      const ta = document.getElementById('social-text-preview');
+      if (ta) ta.value = buildSocialMenuText();
+      const fb = document.getElementById('social-copy-feedback');
+      if (fb) fb.style.display = 'none';
+    }
+  }
+
+  function updateThemePillsUI() {
+    document.querySelectorAll('.theme-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-theme') === currentStoryTheme);
+    });
+  }
+
+  function selectStoryTheme(themeId) {
+    if (!STORY_THEMES[themeId]) return;
+    currentStoryTheme = themeId;
+    localStorage.setItem('pizza_italia_story_theme', themeId);
+    updateThemePillsUI();
+    renderStoryPreview();
+  }
+
+  function renderStoryPreview() {
+    const canvas = document.getElementById('story-preview-canvas');
+    if (canvas) {
+      renderStoryToCanvas(canvas, currentStoryTheme);
+    }
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let currentY = y;
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line ? (line + ' ' + words[i]) : words[i];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        ctx.fillText(line, x, currentY);
+        line = words[i];
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, currentY);
+    }
+    return currentY;
+  }
+
+  function drawSnowflakeDecor(ctx) {
+    const flakes = [
+      { x: 110, y: 120, r: 22, a: 0.25 },
+      { x: 965, y: 130, r: 26, a: 0.25 },
+      { x: 145, y: 260, r: 14, a: 0.18 },
+      { x: 930, y: 270, r: 16, a: 0.18 },
+      { x: 105, y: 1710, r: 24, a: 0.22 },
+      { x: 970, y: 1720, r: 22, a: 0.22 },
+      { x: 240, y: 1780, r: 12, a: 0.16 },
+      { x: 840, y: 1780, r: 12, a: 0.16 }
+    ];
+    ctx.save();
+    flakes.forEach(f => {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.strokeStyle = `rgba(254, 243, 199, ${f.a})`;
+      ctx.lineWidth = 2.5;
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -f.r);
+        ctx.moveTo(0, -f.r * 0.55);
+        ctx.lineTo(f.r * 0.28, -f.r * 0.8);
+        ctx.moveTo(0, -f.r * 0.55);
+        ctx.lineTo(-f.r * 0.28, -f.r * 0.8);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+    // Subtle golden sparkle dots
+    const stars = [
+      [210, 95], [870, 95], [170, 195], [905, 195],
+      [95, 620], [985, 680], [95, 1250], [985, 1310]
+    ];
+    stars.forEach(([sx, sy]) => {
+      ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function renderStoryToCanvas(canvas, themeId) {
+    const t = STORY_THEMES[themeId] || STORY_THEMES.dark;
     canvas.width = 1080;
     canvas.height = 1920;
     const ctx = canvas.getContext('2d');
 
-    // Background gradient (Dark luxury Italian pasteria theme)
+    // Background gradient
     const bgGrad = ctx.createLinearGradient(0, 0, 0, 1920);
-    bgGrad.addColorStop(0, '#0c101c');
-    bgGrad.addColorStop(0.5, '#121829');
-    bgGrad.addColorStop(1, '#090d17');
+    bgGrad.addColorStop(0, t.bgStops[0]);
+    bgGrad.addColorStop(0.5, t.bgStops[1]);
+    bgGrad.addColorStop(1, t.bgStops[2]);
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 1080, 1920);
 
     // Decorative Borders
-    ctx.strokeStyle = '#c2410c';
+    ctx.strokeStyle = t.outerBorder;
     ctx.lineWidth = 6;
     ctx.strokeRect(36, 36, 1080 - 72, 1920 - 72);
-    
-    ctx.strokeStyle = '#f59e0b';
+
+    ctx.strokeStyle = t.innerBorder;
     ctx.lineWidth = 2;
     ctx.strokeRect(48, 48, 1080 - 96, 1920 - 96);
 
-    // Italian tricolore top accent bar
+    // Top accent bar
     const segW = (1080 - 96) / 3;
-    ctx.fillStyle = '#009246';
-    ctx.fillRect(48, 48, segW, 8);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(48 + segW, 48, segW, 8);
-    ctx.fillStyle = '#ce2b37';
-    ctx.fillRect(48 + 2 * segW, 48, segW, 8);
+    if (t.showTricolore) {
+      ctx.fillStyle = '#009246';
+      ctx.fillRect(48, 48, segW, 9);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(48 + segW, 48, segW, 9);
+      ctx.fillStyle = '#ce2b37';
+      ctx.fillRect(48 + 2 * segW, 48, segW, 9);
+    } else {
+      // Festive gold & crimson ribbon bar
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(48, 48, 1080 - 96, 9);
+    }
+
+    if (t.snowflakes) {
+      drawSnowflakeDecor(ctx);
+    }
 
     // Header Texts
     ctx.textAlign = 'center';
-    
+
     ctx.font = 'bold 22px "Carlito", sans-serif';
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillText('ТРАДИЦИОННА ИТАЛИАНСКА КУХНЯ', 540, 115);
+    ctx.fillStyle = t.topLabel;
+    ctx.fillText('ТРАДИЦИОННА ИТАЛИАНСКА КУХНЯ', 540, 118);
 
-    ctx.font = '900 64px "Carlito", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText('PIZZA ITALIA', 540, 185);
+    ctx.font = '900 66px "Carlito", sans-serif';
+    ctx.fillStyle = t.mainTitle;
+    ctx.fillText('PIZZA ITALIA', 540, 188);
 
-    ctx.font = '700 34px "Carlito", sans-serif';
-    ctx.fillStyle = '#ea580c';
-    ctx.fillText('ОБЕДНО МЕНЮ', 540, 235);
+    ctx.font = '700 35px "Carlito", sans-serif';
+    ctx.fillStyle = t.subTitle;
+    ctx.fillText(t.subTitleText, 540, 238);
 
     // Day & time badge
     const day = menu.day || currentActiveDay;
@@ -2369,20 +2848,20 @@
     const badgeText = (date ? `${day}, ${date}` : day) + (time ? ` • ${time}` : '');
 
     ctx.font = 'bold 24px "Carlito", sans-serif';
-    const badgeW = Math.min(840, ctx.measureText(badgeText).width + 60);
-    ctx.fillStyle = '#1e293b';
+    const badgeW = Math.min(860, ctx.measureText(badgeText).width + 64);
+    ctx.fillStyle = t.badgeBg;
     ctx.beginPath();
-    ctx.roundRect(540 - badgeW/2, 265, badgeW, 46, 23);
+    ctx.roundRect(540 - badgeW / 2, 268, badgeW, 48, 24);
     ctx.fill();
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = t.badgeBorder;
+    ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText(badgeText, 540, 297);
+    ctx.fillStyle = t.badgeText;
+    ctx.fillText(badgeText, 540, 300);
 
     // Render Categories
-    let currentY = 365;
+    let currentY = 385;
     const catTitles = {
       soups: '🍲 СУПИ',
       salads: '🥗 САЛАТИ',
@@ -2390,25 +2869,27 @@
       pizzas: '🍕 ПИЦИ'
     };
 
+    let hasAnyDish = false;
+
     ['soups', 'salads', 'mains', 'pizzas'].forEach(cat => {
       const items = (menu[cat] || []).filter(it => it.name && it.name.trim() !== '');
       if (items.length === 0) return;
+      hasAnyDish = true;
 
-      // Category Header Box
+      // Category Header
       ctx.textAlign = 'center';
-      ctx.font = '900 30px "Carlito", sans-serif';
-      ctx.fillStyle = '#f59e0b';
+      ctx.font = '900 31px "Carlito", sans-serif';
+      ctx.fillStyle = t.catTitle;
       ctx.fillText(catTitles[cat], 540, currentY);
 
-      // Category separator line
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.strokeStyle = t.catLine;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(360, currentY + 12);
-      ctx.lineTo(720, currentY + 12);
+      ctx.moveTo(350, currentY + 13);
+      ctx.lineTo(730, currentY + 13);
       ctx.stroke();
 
-      currentY += 45;
+      currentY += 56;
 
       items.forEach(item => {
         let tagStr = '';
@@ -2416,66 +2897,171 @@
         else if (item.tag === 'spicy') tagStr = ' 🌶️';
         else if (item.tag === 'hit') tagStr = ' ⭐';
 
-        // Item Name (Left side: 90px to 740px)
-        ctx.textAlign = 'left';
-        ctx.font = 'bold 28px "Carlito", sans-serif';
-        ctx.fillStyle = '#ffffff';
-        const nameText = item.name + tagStr;
-        ctx.fillText(nameText, 90, currentY);
-
-        // Grams (Right column: 860px)
+        // Grams (Right column: 855px)
         if (item.grams) {
           ctx.textAlign = 'right';
           ctx.font = 'italic 22px "Carlito", sans-serif';
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillText(item.grams + ' гр', 860, currentY);
+          ctx.fillStyle = t.itemGrams;
+          ctx.fillText(item.grams + ' гр', 855, currentY);
         }
 
         // Price (Right column: 990px)
         if (item.price) {
           ctx.textAlign = 'right';
-          ctx.font = '900 28px "Carlito", sans-serif';
-          ctx.fillStyle = '#38bdf8';
+          ctx.font = '900 29px "Carlito", sans-serif';
+          ctx.fillStyle = t.itemPrice;
           ctx.fillText(item.price + ' €', 990, currentY);
         }
 
+        // Item Name (Left side with clean wrapping up to 645px so it never hits grams)
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 28px "Carlito", sans-serif';
+        ctx.fillStyle = t.itemName;
+        const nameText = item.name + tagStr;
+        const endNameY = drawWrappedText(ctx, nameText, 90, currentY, 645, 34);
+        currentY = endNameY;
+
         // Description line below if present
         if (item.desc) {
-          currentY += 26;
+          currentY += 28;
           ctx.textAlign = 'left';
           ctx.font = '20px "Carlito", sans-serif';
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillText(item.desc, 92, currentY);
+          ctx.fillStyle = t.itemDesc;
+          currentY = drawWrappedText(ctx, item.desc, 92, currentY, 760, 26);
         }
 
-        currentY += 46;
+        currentY += 54;
       });
 
-      currentY += 20; // Space between categories
+      currentY += 24;
     });
+
+    if (!hasAnyDish) {
+      ctx.textAlign = 'center';
+      ctx.font = 'italic 28px "Carlito", sans-serif';
+      ctx.fillStyle = t.itemDesc;
+      ctx.fillText('Попълнете ястия в редактора, за да се появят тук', 540, 920);
+    }
 
     // Footer at bottom
     ctx.textAlign = 'center';
     ctx.font = 'bold 23px "Carlito", sans-serif';
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText('Пицария "Италия" • Петте кьошета, бул. "Ген. Скобелев" 46, София', 540, 1825);
+    ctx.fillStyle = t.footerMain;
+    ctx.fillText('Пицария "Италия" • Петте кьошета, бул. "Ген. Скобелев" 46, София', 540, 1818);
     ctx.font = '19px "Carlito", sans-serif';
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText('Всички ястия се приготвят на място с оригинални италиански продукти. • Добър апетит!', 540, 1858);
+    ctx.fillStyle = t.footerSub;
+    ctx.fillText('Всички ястия се приготвят на място с оригинални италиански продукти. • Добър апетит!', 540, 1852);
+  }
 
-    // Trigger Download
+  // Export Instagram & Facebook Story Image (1080 x 1920 HD)
+  function exportStoryImage() {
+    syncInputsToMenu();
+    const canvas = document.createElement('canvas');
+    renderStoryToCanvas(canvas, currentStoryTheme);
+
+    const day = menu.day || currentActiveDay;
+    const date = menu.date || '';
+
     canvas.toBlob(blob => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const filename = `Pizza_Italia_Story_${day}_${(date || 'menu').replace(/[^0-9a-zA-Z]/g, '_')}.png`;
+      const filename = `Pizza_Italia_Story_${currentStoryTheme}_${day}_${(date || 'menu').replace(/[^0-9a-zA-Z]/g, '_')}.png`;
       a.href = url;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-      alert('📸 Снимката за Instagram / Facebook Стори беше генерирана и изтеглена успешно!');
+      alert('📸 Снимката за Instagram / Facebook Стори беше изтеглена успешно!');
     }, 'image/png');
+  }
+
+  // Build formatted Bulgarian text for Viber / WhatsApp / Facebook
+  function buildSocialMenuText() {
+    syncInputsToMenu();
+    const day = menu.day || currentActiveDay;
+    const date = menu.date ? `, ${menu.date}` : '';
+    const time = menu.time || '11:30 – 14:30 ч.';
+
+    const lines = [];
+    lines.push('🍕 *PIZZA ITALIA — ОБЕДНО МЕНЮ* 🇮🇹');
+    lines.push(`📅 ${day}${date} • ⏰ ${time}`);
+    lines.push('━━━━━━━━━━━━━━━━━━');
+
+    const sections = [
+      { key: 'soups', title: '🍲 *СУПИ*' },
+      { key: 'salads', title: '🥗 *САЛАТИ*' },
+      { key: 'mains', title: '🍝 *ОСНОВНИ ЯСТИЯ*' },
+      { key: 'pizzas', title: '🍕 *ПИЦИ*' }
+    ];
+
+    let hasAny = false;
+    sections.forEach(sec => {
+      const items = (menu[sec.key] || []).filter(it => it.name && it.name.trim() !== '');
+      if (items.length === 0) return;
+      hasAny = true;
+      lines.push('');
+      lines.push(sec.title);
+      items.forEach(item => {
+        let tagStr = '';
+        if (item.tag === 'vege') tagStr = ' 🌱';
+        else if (item.tag === 'spicy') tagStr = ' 🌶️';
+        else if (item.tag === 'hit') tagStr = ' ⭐';
+        const gramsStr = item.grams ? ` (${item.grams} гр)` : '';
+        const priceStr = item.price ? ` — *${item.price} €*` : '';
+        lines.push(`• ${item.name}${tagStr}${gramsStr}${priceStr}`);
+        if (item.desc && item.desc.trim() !== '') {
+          lines.push(`   _${item.desc.trim()}_`);
+        }
+      });
+    });
+
+    if (!hasAny) {
+      lines.push('');
+      lines.push('(Все още няма въведени ястия за този ден)');
+    }
+
+    lines.push('');
+    lines.push('━━━━━━━━━━━━━━━━━━');
+    lines.push('📍 Пицария "Италия" • Петте кьошета, бул. "Ген. Скобелев" 46, София');
+    lines.push('✨ Добър апетит!');
+
+    return lines.join('\n');
+  }
+
+  function copySocialText() {
+    const ta = document.getElementById('social-text-preview');
+    const text = ta ? ta.value : buildSocialMenuText();
+    const fb = document.getElementById('social-copy-feedback');
+
+    const onSuccess = () => {
+      if (fb) {
+        fb.style.display = 'block';
+        setTimeout(() => { fb.style.display = 'none'; }, 4000);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+        fallbackCopy(text);
+        onSuccess();
+      });
+    } else {
+      fallbackCopy(text);
+      onSuccess();
+    }
+  }
+
+  function shareToViber() {
+    const ta = document.getElementById('social-text-preview');
+    const text = ta ? ta.value : buildSocialMenuText();
+    window.open('viber://forward?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  function shareToWhatsApp() {
+    const ta = document.getElementById('social-text-preview');
+    const text = ta ? ta.value : buildSocialMenuText();
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   }
 
   // Initialize with the current active day
