@@ -3493,7 +3493,12 @@
   }
 
   // --- REAL-TIME CLOUD AUTO-SYNC ENGINE (Firebase Realtime Database REST + SSE) ---
+  const DEFAULT_CLOUD_CONFIG = {
+    url: 'https://pizza-italia-e79ff-default-rtdb.europe-west1.firebasedatabase.app',
+    room: 'pizza-italia-46'
+  };
   const CLOUD_CFG_KEY = 'pizza_italia_cloud_cfg_v1';
+  const CLOUD_DISABLED_KEY = 'pizza_italia_cloud_disabled';
   const CLOUD_TS_KEY = 'pizza_italia_cloud_updated_at';
   const CLIENT_ID = sessionStorage.getItem('pizza_italia_client_id') || ('cli_' + Math.random().toString(36).slice(2, 10));
   sessionStorage.setItem('pizza_italia_client_id', CLIENT_ID);
@@ -3506,6 +3511,9 @@
   let lastLocalUpdatedAt = parseInt(localStorage.getItem(CLOUD_TS_KEY) || '0', 10);
 
   function loadCloudConfig() {
+    if (localStorage.getItem(CLOUD_DISABLED_KEY) === 'true') {
+      return null;
+    }
     try {
       const raw = localStorage.getItem(CLOUD_CFG_KEY);
       if (raw) {
@@ -3513,7 +3521,8 @@
         if (parsed && parsed.url) return parsed;
       }
     } catch (e) {}
-    return null;
+    // Auto-connect out of the box to Pizza Italia's Firebase Realtime Database!
+    return { ...DEFAULT_CLOUD_CONFIG };
   }
 
   function normalizeFirebaseUrl(rawUrl) {
@@ -3539,6 +3548,7 @@
       url: normalizeFirebaseUrl(url),
       room: sanitizeRoom(room)
     };
+    localStorage.removeItem(CLOUD_DISABLED_KEY);
     localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
     updateCloudUI();
   }
@@ -3580,7 +3590,7 @@
       setupView.style.display = 'block';
       activeView.style.display = 'none';
       setCloudStatusPill('off', '');
-      if (urlInp && !urlInp.value) urlInp.value = '';
+      if (urlInp && !urlInp.value) urlInp.value = DEFAULT_CLOUD_CONFIG.url;
       if (roomInp && !roomInp.value) roomInp.value = 'pizza-italia-46';
     }
   }
@@ -3602,6 +3612,7 @@
     stopCloudListeners();
     cloudConfig = null;
     localStorage.removeItem(CLOUD_CFG_KEY);
+    localStorage.setItem(CLOUD_DISABLED_KEY, 'true');
     updateCloudUI();
     showSyncMsg('Облачната синхронизация е изключена.', true);
   }
@@ -3786,6 +3797,10 @@
   }
   updateCloudUI();
   if (cloudConfig) {
+    const syncBody = document.getElementById('sync-card-body');
+    const syncIcon = document.getElementById('sync-toggle-icon');
+    if (syncBody) syncBody.style.display = 'none';
+    if (syncIcon) syncIcon.innerText = '▶';
     startCloudSync(false);
   }
 </script>
