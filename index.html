@@ -1465,6 +1465,73 @@
   @media print {
     #social-modal { display: none !important; }
   }
+
+  /* Cloud Auto-Sync Styles */
+  .cloud-header-pill {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #EDF4EE;
+    border: 1px solid #C5DAC7;
+    color: #2E4735;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cloud-header-pill.syncing {
+    background: #FBF4E4;
+    border-color: #EAD8B1;
+    color: #8A621F;
+  }
+  .cloud-header-pill.error {
+    background: #FBECEB;
+    border-color: #E8C5C0;
+    color: #8C2318;
+  }
+  .cloud-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3D5A45;
+  }
+  .cloud-header-pill.syncing .cloud-dot {
+    background: #B68D40;
+  }
+  .cloud-header-pill.error .cloud-dot {
+    background: #8C2318;
+  }
+  .cloud-active-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #EDF4EE;
+    border: 1px solid #C5DAC7;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #2E4735;
+  }
+  .manual-sync-details {
+    margin-top: 10px;
+    border-top: 1px solid #E5DCCD;
+    padding-top: 8px;
+  }
+  .manual-sync-details summary {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+  }
+  @media print {
+    .cloud-header-pill { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1478,9 +1545,15 @@
         <div class="brand-sub">Обедно Меню • A4 / A5</div>
       </div>
     </div>
-    <button onclick="triggerPrint()" class="btn-primary" style="max-width: fit-content; padding: 8px 14px; font-size: 12px;">
-      🖨️ Принтирай
-    </button>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button type="button" id="cloud-header-pill" class="cloud-header-pill" onclick="syncCloudNow()" title="Облачна синхронизация — кликнете за обновяване">
+        <span class="cloud-dot"></span>
+        <span id="cloud-header-text">Облак</span>
+      </button>
+      <button onclick="triggerPrint()" class="btn-primary" style="max-width: fit-content; padding: 8px 14px; font-size: 12px;">
+        🖨️ Принтирай
+      </button>
+    </div>
   </header>
   <div class="tricolore-strip"><div></div><div></div><div></div></div>
 
@@ -1558,32 +1631,74 @@
         </div>
       </div>
 
-      <!-- Sync & Transfer Card (Phone / Laptop) -->
+      <!-- Sync & Transfer Card (Phone / Laptop Cloud Auto-Sync) -->
       <div class="card" style="border: 1px solid #DECAA8; background: #FBF7EE;">
         <div class="card-header" style="cursor: pointer;" onclick="toggleSyncCard()">
           <span class="card-title" style="color: #7D5B20; font-size: 16px;">
-            📲 Синхронизация: Телефон ⇄ Лаптоп
+            ☁️ Авто-синхронизация: Телефон ⇄ Лаптоп
           </span>
           <span id="sync-toggle-icon" style="font-size: 13px; color: #7D5B20;">▼</span>
         </div>
         <div id="sync-card-body">
-          <p style="font-size: 12px; color: #6E6257; margin-bottom: 12px; line-height: 1.45;">
-            Попълнете менюто на телефона и натиснете <strong>«Копирай линк»</strong>. Отворете линка на лаптопа и менюто ще се зареди готово за печат!
-          </p>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-            <button class="btn-primary" style="font-size: 12px; padding: 10px; background: #221C18; border-color: #221C18; color: #FFFDFA; font-weight: 700; box-shadow: none;" onclick="shareMenuLink()">
-              🔗 Копирай линк за лаптоп
-            </button>
-            <button class="btn-secondary" style="font-size: 12px; padding: 10px;" onclick="exportMenuJson()">
-              📋 Копирай код
+
+          <!-- Disconnected: Cloud Setup -->
+          <div id="cloud-setup-view">
+            <p style="font-size: 12px; color: #6E6257; margin-bottom: 10px; line-height: 1.45;">
+              Свържете безплатен <strong>Firebase</strong> облак веднъж — всичко, което пишете на телефона, ще се появява <strong>автоматично на лаптопа</strong> без копиране на линкове!
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+              <div>
+                <label class="input-label">Firebase Database URL</label>
+                <input type="url" id="cloud-url-input" class="input-text" placeholder="https://pizza-italia-xxxx-default-rtdb.europe-west1.firebasedatabase.app" style="background:#FFFFFF; font-size:12.5px;">
+              </div>
+              <div>
+                <label class="input-label">Код на ресторанта (Стая)</label>
+                <input type="text" id="cloud-room-input" class="input-text" value="pizza-italia-46" placeholder="напр. pizza-italia-46" style="background:#FFFFFF; font-size:12.5px;">
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="width: 100%; max-width: 100%; font-size: 12.5px; padding: 10px; background: #3D5A45; border-color: #3D5A45; box-shadow: none;" onclick="connectCloudFromInputs()">
+              ☁️ Включи автоматична синхронизация
             </button>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
-            <button class="btn-secondary" style="font-size: 12px; padding: 8px; border-color: #DDD3C2;" onclick="importMenuPrompt()">
+
+          <!-- Connected: Live Cloud Active -->
+          <div id="cloud-active-view" style="display: none;">
+            <div class="cloud-active-banner">
+              <div>
+                <strong>🟢 Облакът е активен</strong>
+                <div id="cloud-last-sync" style="font-size: 11px; color: #4E6B55; margin-top: 2px;">Синхронизирано автоматично</div>
+              </div>
+              <button type="button" onclick="disconnectCloud()" style="background: none; border: none; color: #8C2318; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: underline;">
+                Изключи
+              </button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
+              <button type="button" class="btn-primary" style="max-width: 100%; font-size: 12px; padding: 10px; background: #221C18; border-color: #221C18; color: #FFFDFA; box-shadow: none;" onclick="copyCloudPairLink()">
+                🔗 Свържи лаптопа (еднократно)
+              </button>
+              <button type="button" class="btn-secondary" style="font-size: 12px; padding: 10px 12px;" onclick="syncCloudNow()" title="Обнови сега">
+                🔄
+              </button>
+            </div>
+          </div>
+
+          <!-- Manual Fallback (collapsed by default to keep UI minimalist) -->
+          <details class="manual-sync-details">
+            <summary>Ръчно прехвърляне без облак (линк / код)</summary>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; margin-bottom: 8px;">
+              <button type="button" class="btn-secondary" style="font-size: 11.5px; padding: 8px;" onclick="shareMenuLink()">
+                🔗 Копирай линк
+              </button>
+              <button type="button" class="btn-secondary" style="font-size: 11.5px; padding: 8px;" onclick="exportMenuJson()">
+                📋 Копирай код
+              </button>
+            </div>
+            <button type="button" class="btn-secondary" style="width: 100%; font-size: 11.5px; padding: 8px;" onclick="importMenuPrompt()">
               📥 Зареди от код (Импорт)
             </button>
-          </div>
-          <div id="sync-status" style="margin-top: 8px; font-size: 11px; color: #00ba7c; display: none; text-align: center; font-weight: bold;"></div>
+          </details>
+
+          <div id="sync-status" style="margin-top: 8px; font-size: 11.5px; color: #3D5A45; display: none; text-align: center; font-weight: bold;"></div>
         </div>
       </div>
 
@@ -2267,6 +2382,9 @@
     localStorage.setItem('pizza_italia_lunch_menu', JSON.stringify(menu));
     updateDayPillDots();
     updateEmptyDaySuggestion();
+    if (typeof scheduleCloudPush === 'function' && !isApplyingCloudUpdate) {
+      scheduleCloudPush();
+    }
   }
 
   function selectDay(dayName, skipSync = false) {
@@ -2711,6 +2829,20 @@
 
   function checkUrlHashLoad() {
     try {
+      if (window.location.hash && window.location.hash.startsWith('#cloud=')) {
+        const b64 = window.location.hash.replace('#cloud=', '');
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const cfg = JSON.parse(jsonStr);
+        if (cfg && cfg.url) {
+          saveCloudConfig(cfg.url, cfg.room || 'pizza-italia-46');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.pathname);
+          }
+          startCloudSync(true);
+          showSmartToast('☁️ Автоматичната синхронизация е свързана! Вече се обновява сама.');
+          return;
+        }
+      }
       if (window.location.hash && window.location.hash.startsWith('#menu=')) {
         const b64 = window.location.hash.replace('#menu=', '');
         const jsonStr = decodeURIComponent(escape(atob(b64)));
@@ -3360,10 +3492,302 @@
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   }
 
+  // --- REAL-TIME CLOUD AUTO-SYNC ENGINE (Firebase Realtime Database REST + SSE) ---
+  const CLOUD_CFG_KEY = 'pizza_italia_cloud_cfg_v1';
+  const CLOUD_TS_KEY = 'pizza_italia_cloud_updated_at';
+  const CLIENT_ID = sessionStorage.getItem('pizza_italia_client_id') || ('cli_' + Math.random().toString(36).slice(2, 10));
+  sessionStorage.setItem('pizza_italia_client_id', CLIENT_ID);
+
+  let cloudConfig = null;
+  let cloudEventSource = null;
+  let cloudPushTimer = null;
+  let cloudPollTimer = null;
+  let isApplyingCloudUpdate = false;
+  let lastLocalUpdatedAt = parseInt(localStorage.getItem(CLOUD_TS_KEY) || '0', 10);
+
+  function loadCloudConfig() {
+    try {
+      const raw = localStorage.getItem(CLOUD_CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.url) return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function normalizeFirebaseUrl(rawUrl) {
+    let u = (rawUrl || '').trim();
+    if (!u) return '';
+    if (!u.startsWith('http://') && !u.startsWith('https://')) {
+      u = 'https://' + u;
+    }
+    return u.replace(/\/+$/, '');
+  }
+
+  function sanitizeRoom(room) {
+    return (room || 'pizza-italia-46').trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'pizza-italia-46';
+  }
+
+  function getCloudEndpoint() {
+    if (!cloudConfig || !cloudConfig.url) return null;
+    return `${cloudConfig.url}/menus/${cloudConfig.room}.json`;
+  }
+
+  function saveCloudConfig(url, room) {
+    cloudConfig = {
+      url: normalizeFirebaseUrl(url),
+      room: sanitizeRoom(room)
+    };
+    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+    updateCloudUI();
+  }
+
+  function setCloudStatusPill(state, text) {
+    const pill = document.getElementById('cloud-header-pill');
+    const txt = document.getElementById('cloud-header-text');
+    const lastEl = document.getElementById('cloud-last-sync');
+    if (!pill || !txt) return;
+    if (!cloudConfig) {
+      pill.style.display = 'none';
+      return;
+    }
+    pill.style.display = 'inline-flex';
+    pill.classList.remove('syncing', 'error');
+    if (state === 'syncing') pill.classList.add('syncing');
+    if (state === 'error') pill.classList.add('error');
+    txt.textContent = text;
+    if (lastEl && state === 'ok') {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      lastEl.textContent = `Стая: ${cloudConfig.room} • Последно: ${hh}:${mm}`;
+    }
+  }
+
+  function updateCloudUI() {
+    const setupView = document.getElementById('cloud-setup-view');
+    const activeView = document.getElementById('cloud-active-view');
+    const urlInp = document.getElementById('cloud-url-input');
+    const roomInp = document.getElementById('cloud-room-input');
+    if (!setupView || !activeView) return;
+
+    if (cloudConfig && cloudConfig.url) {
+      setupView.style.display = 'none';
+      activeView.style.display = 'block';
+      setCloudStatusPill('ok', 'Облак');
+    } else {
+      setupView.style.display = 'block';
+      activeView.style.display = 'none';
+      setCloudStatusPill('off', '');
+      if (urlInp && !urlInp.value) urlInp.value = '';
+      if (roomInp && !roomInp.value) roomInp.value = 'pizza-italia-46';
+    }
+  }
+
+  function connectCloudFromInputs() {
+    const url = (document.getElementById('cloud-url-input')?.value || '').trim();
+    const room = (document.getElementById('cloud-room-input')?.value || 'pizza-italia-46').trim();
+    if (!url || !url.includes('.')) {
+      alert('Моля, въведете валиден Firebase Database URL (напр. https://...-default-rtdb.europe-west1.firebasedatabase.app)');
+      return;
+    }
+    saveCloudConfig(url, room);
+    startCloudSync(true);
+    showSyncMsg('☁️ Свързване с облака...');
+  }
+
+  function disconnectCloud() {
+    if (!confirm('Да изключа ли автоматичната облачна синхронизация на това устройство?')) return;
+    stopCloudListeners();
+    cloudConfig = null;
+    localStorage.removeItem(CLOUD_CFG_KEY);
+    updateCloudUI();
+    showSyncMsg('Облачната синхронизация е изключена.', true);
+  }
+
+  function copyCloudPairLink() {
+    if (!cloudConfig) return;
+    const payload = JSON.stringify({ url: cloudConfig.url, room: cloudConfig.room });
+    const b64 = btoa(unescape(encodeURIComponent(payload)));
+    const pairUrl = window.location.origin + window.location.pathname + '#cloud=' + b64;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pairUrl).then(() => {
+        showSyncMsg('✅ Линкът е копиран! Отворете го ВЕДНЪЖ на лаптопа и синхронизацията ще работи завинаги.');
+      }).catch(() => fallbackCopy(pairUrl));
+    } else {
+      fallbackCopy(pairUrl);
+    }
+  }
+
+  function stopCloudListeners() {
+    if (cloudEventSource) {
+      try { cloudEventSource.close(); } catch (e) {}
+      cloudEventSource = null;
+    }
+    if (cloudPollTimer) {
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = null;
+    }
+  }
+
+  function applyRemoteCloudPayload(payload, showToast = true) {
+    if (!payload || typeof payload !== 'object' || !payload.weeklyData) return;
+    // Ignore our own echo
+    if (payload.clientId === CLIENT_ID) return;
+    const remoteTs = payload.updatedAt || 0;
+    if (remoteTs && remoteTs <= lastLocalUpdatedAt) return;
+
+    isApplyingCloudUpdate = true;
+    try {
+      weeklyData = payload.weeklyData;
+      daysList.forEach(d => {
+        if (weeklyData[d]) weeklyData[d].day = d;
+      });
+      if (payload.activeDay && weeklyData[payload.activeDay]) {
+        currentActiveDay = payload.activeDay;
+      }
+      menu = weeklyData[currentActiveDay] || JSON.parse(JSON.stringify(defaultMenu));
+      menu.day = currentActiveDay;
+      lastLocalUpdatedAt = remoteTs || Date.now();
+      localStorage.setItem(CLOUD_TS_KEY, String(lastLocalUpdatedAt));
+      localStorage.setItem('pizza_italia_weekly_menus', JSON.stringify(weeklyData));
+      localStorage.setItem('pizza_italia_lunch_menu', JSON.stringify(menu));
+
+      selectDay(currentActiveDay, true);
+      setCloudStatusPill('ok', 'Обновено');
+      if (showToast) {
+        showSmartToast('☁️ Менюто беше обновено автоматично от другото устройство!');
+      }
+    } finally {
+      isApplyingCloudUpdate = false;
+    }
+  }
+
+  async function pullCloudData(pushIfEmpty = false) {
+    const endpoint = getCloudEndpoint();
+    if (!endpoint) return;
+    setCloudStatusPill('syncing', 'Обновява...');
+    try {
+      const resp = await fetch(endpoint, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (data && data.weeklyData) {
+        if ((data.updatedAt || 0) > lastLocalUpdatedAt) {
+          applyRemoteCloudPayload(data, true);
+        } else {
+          setCloudStatusPill('ok', 'Облак');
+        }
+      } else if (pushIfEmpty) {
+        // Cloud room is empty -> push current local data up!
+        await pushCloudData();
+      } else {
+        setCloudStatusPill('ok', 'Облак');
+      }
+    } catch (e) {
+      console.warn('Cloud pull error:', e);
+      setCloudStatusPill('error', 'Грешка');
+      showSyncMsg('⚠️ Няма връзка с Firebase. Проверете URL-а и правилата (rules).', false);
+    }
+  }
+
+  async function pushCloudData() {
+    const endpoint = getCloudEndpoint();
+    if (!endpoint) return;
+    setCloudStatusPill('syncing', 'Записва...');
+    const nowTs = Date.now();
+    const payload = {
+      version: 2,
+      updatedAt: nowTs,
+      clientId: CLIENT_ID,
+      activeDay: currentActiveDay,
+      weeklyData: weeklyData
+    };
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      lastLocalUpdatedAt = nowTs;
+      localStorage.setItem(CLOUD_TS_KEY, String(nowTs));
+      setCloudStatusPill('ok', 'Запазено');
+    } catch (e) {
+      console.warn('Cloud push error:', e);
+      setCloudStatusPill('error', 'Грешка');
+    }
+  }
+
+  function scheduleCloudPush() {
+    if (!cloudConfig || !cloudConfig.url) return;
+    lastLocalUpdatedAt = Date.now();
+    localStorage.setItem(CLOUD_TS_KEY, String(lastLocalUpdatedAt));
+    setCloudStatusPill('syncing', 'Записва...');
+    if (cloudPushTimer) clearTimeout(cloudPushTimer);
+    cloudPushTimer = setTimeout(() => {
+      pushCloudData();
+    }, 800);
+  }
+
+  function syncCloudNow() {
+    if (!cloudConfig) return;
+    pullCloudData(true);
+  }
+
+  function startCloudSync(pushIfEmpty = false) {
+    stopCloudListeners();
+    if (!cloudConfig || !cloudConfig.url) return;
+    updateCloudUI();
+    pullCloudData(pushIfEmpty);
+
+    // Real-time Server-Sent Events (Firebase REST Streaming)
+    const endpoint = getCloudEndpoint();
+    if (typeof EventSource !== 'undefined' && endpoint) {
+      try {
+        cloudEventSource = new EventSource(endpoint);
+        cloudEventSource.addEventListener('put', (e) => {
+          try {
+            const msg = JSON.parse(e.data);
+            if (msg && msg.path === '/' && msg.data) {
+              applyRemoteCloudPayload(msg.data, true);
+            }
+          } catch (err) {}
+        });
+        cloudEventSource.onerror = () => {
+          // Graceful fallback: polling will still keep devices in sync
+        };
+      } catch (err) {}
+    }
+
+    // Gentle fallback poll every 15s (keeps Safari/firewalls synced even if SSE sleeps)
+    cloudPollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        pullCloudData(false);
+      }
+    }, 15000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && cloudConfig) {
+      pullCloudData(false);
+    }
+  });
+  window.addEventListener('online', () => {
+    if (cloudConfig) pullCloudData(false);
+  });
+
   // Initialize with the current active day
   selectDay(currentActiveDay, true);
   setPaperFormat(currentPaperFormat);
   checkUrlHashLoad();
+  if (!cloudConfig) {
+    cloudConfig = loadCloudConfig();
+  }
+  updateCloudUI();
+  if (cloudConfig) {
+    startCloudSync(false);
+  }
 </script>
 
 </body>
