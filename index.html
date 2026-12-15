@@ -5,7 +5,7 @@
 
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#c2410c">
+  <meta name="theme-color" content="#FAF7F2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pizza Italia">
@@ -15,25 +15,30 @@
   <meta http-equiv="Expires" content="0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <title>Pizza Italia • Обедно Меню</title>
 <style>
   :root {
-    --bg: #0b0f19;
-    --card: #141b2d;
-    --card-border: #232d45;
-    --card-inner: #1a233a;
-    --primary: #c2410c;
-    --primary-gradient: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-    --accent-gold: #f59e0b;
-    --accent-green: #10b981;
-    --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --text-dim: #64748b;
-    --radius-lg: 16px;
+    --bg: #F6F1E9;
+    --card: #FFFDFA;
+    --card-bg: #FFFDFA;
+    --card-border: #E5DCCD;
+    --card-inner: #F8F4EC;
+    --primary: #8C2318;
+    --primary-hover: #731B12;
+    --primary-gradient: linear-gradient(135deg, #9B281B 0%, #7F1D13 100%);
+    --accent-orange: #8C2318;
+    --accent-gold: #A67C37;
+    --accent-green: #3D5A45;
+    --text: #221C18;
+    --text-muted: #6E6257;
+    --text-dim: #9A8D80;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Carlito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-lg: 14px;
     --radius-md: 10px;
-    --radius-sm: 6px;
-    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    --radius-sm: 7px;
+    --shadow: 0 2px 14px rgba(34, 28, 24, 0.045);
   }
 
   * {
@@ -48,18 +53,19 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--sans);
     min-height: 100vh;
-    padding-bottom: 90px;
+    padding-bottom: 94px;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* App Bar */
+  /* App Bar — Minimalist Italian */
   .header {
-    background: rgba(20, 27, 45, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 253, 250, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--card-border);
-    padding: 12px 16px;
+    padding: 13px 18px;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -77,45 +83,51 @@
   .brand-logo {
     width: 38px;
     height: 38px;
-    background: linear-gradient(135deg, #b91c1c, #991b1b);
-    border-radius: 10px;
+    background: #FAF5EC;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    box-shadow: none;
   }
 
   .brand-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #fff;
-    line-height: 1.1;
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    color: var(--text);
+    line-height: 1.05;
   }
 
   .brand-sub {
-    font-size: 11px;
-    color: var(--accent-gold);
+    font-size: 10.5px;
+    color: var(--text-muted);
     font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
+    margin-top: 2px;
   }
 
   .tricolore-strip {
-    height: 3px;
+    height: 2px;
     display: flex;
     width: 100%;
+    opacity: 0.85;
   }
-  .tricolore-strip div:nth-child(1) { flex: 1; background: #009246; }
-  .tricolore-strip div:nth-child(2) { flex: 1; background: #ffffff; }
-  .tricolore-strip div:nth-child(3) { flex: 1; background: #ce2b37; }
+  .tricolore-strip div:nth-child(1) { flex: 1; background: #3D5A45; }
+  .tricolore-strip div:nth-child(2) { flex: 1; background: #FFFDFA; }
+  .tricolore-strip div:nth-child(3) { flex: 1; background: #8C2318; }
 
-  /* Segmented iOS Tab Control */
+  /* Segmented Tab Control */
   .segmented-control {
-    background: #0f1422;
+    background: #ECE4D7;
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 4px;
@@ -130,9 +142,9 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 9px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -140,13 +152,14 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+    font-family: var(--sans);
   }
 
   .segment-btn.active {
-    background: #1e293b;
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(34, 28, 24, 0.08);
+    border: 1px solid rgba(229, 220, 205, 0.9);
   }
 
   .container {
@@ -160,7 +173,7 @@
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-lg);
-    padding: 16px;
+    padding: 18px;
     margin-bottom: 16px;
     box-shadow: var(--shadow);
   }
@@ -173,36 +186,40 @@
   }
 
   .card-title {
-    font-size: 14px;
+    font-family: var(--serif);
+    font-size: 18px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 1.4px;
+    color: var(--text);
     display: flex;
     align-items: center;
     gap: 8px;
   }
 
   .badge-category {
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 11px;
+    font-family: var(--sans);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+    text-transform: none;
   }
-  .badge-soups { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
-  .badge-salads { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-  .badge-mains { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
-  .badge-pizzas { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+  .badge-soups { background: #FBF4E4; color: #8A621F; border: 1px solid #EAD8B1; }
+  .badge-salads { background: #EDF3EE; color: #3D5A45; border: 1px solid #CDDDCB; }
+  .badge-mains { background: #F5EFEA; color: #6B4423; border: 1px solid #E2D2C3; }
+  .badge-pizzas { background: #F9ECEA; color: #8C2318; border: 1px solid #E8C5C0; }
 
   /* Input fields */
   .input-label {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
   }
 
   .input-text, .select-input {
@@ -210,19 +227,26 @@
     background: var(--card-inner);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
-    padding: 10px 12px;
-    color: #fff;
+    padding: 9px 12px;
+    color: var(--text);
     font-size: 14px;
-    font-family: inherit;
+    font-family: var(--sans);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background-color 0.2s;
   }
 
   .input-text:focus, .select-input:focus {
-    border-color: var(--accent-gold);
+    border-color: var(--primary);
+    background: #FFFFFF;
   }
 
-  
+  .input-text::placeholder,
+  .dish-name-input::placeholder,
+  .dish-desc-input::placeholder,
+  .input-with-unit input::placeholder {
+    color: var(--text-dim);
+  }
+
   /* Day selector pills */
   .day-pills-container {
     display: flex;
@@ -233,33 +257,40 @@
     -webkit-overflow-scrolling: touch;
   }
   .day-pill {
-    padding: 7px 12px;
+    padding: 7px 14px;
     border-radius: 20px;
     background: var(--card-inner);
     border: 1px solid var(--card-border);
     color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.2s;
+    font-family: var(--sans);
+  }
+  .day-pill:hover {
+    border-color: var(--primary);
+    color: var(--text);
   }
   .day-pill.active {
-    background: var(--accent-orange);
-    color: #fff;
-    border-color: var(--accent-orange);
+    background: var(--primary);
+    color: #FFFDFA;
+    border-color: var(--primary);
   }
+
   .week-banner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 186, 124, 0.1);
-    border: 1px solid rgba(0, 186, 124, 0.3);
+    background: #F1F5F1;
+    border: 1px solid #D3E0D4;
     border-radius: var(--radius-md);
     padding: 8px 12px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     font-size: 12px;
-    color: #00ba7c;
+    font-weight: 600;
+    color: var(--accent-green);
   }
 
   .row-grid-2 {
@@ -284,10 +315,10 @@
   /* Dish Item Row */
   .dish-item {
     background: var(--card-inner);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
-    padding: 10px;
-    margin-bottom: 8px;
+    padding: 11px;
+    margin-bottom: 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -301,37 +332,53 @@
 
   .dish-name-input {
     flex: 1;
-    background: rgba(0, 0, 0, 0.3);
+    background: #FFFFFF;
     border: 1px solid var(--card-border);
     border-radius: var(--radius-sm);
-    padding: 8px 10px;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
+    padding: 8px 11px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--sans);
+    outline: none;
+  }
+  .dish-name-input:focus {
+    border-color: var(--primary);
   }
 
   .dish-desc-input {
     width: 100%;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #FFFFFF;
+    border: 1px solid #EAE2D6;
     border-radius: var(--radius-sm);
-    padding: 6px 8px;
+    padding: 7px 10px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12px;
+    font-family: var(--sans);
+    outline: none;
+  }
+  .dish-desc-input:focus {
+    border-color: var(--accent-gold);
+    color: var(--text);
   }
 
   .btn-remove {
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #f87171;
-    width: 32px;
-    height: 32px;
+    background: #FAF0EE;
+    border: 1px solid #E8CBC6;
+    color: #9E2A2B;
+    width: 34px;
+    height: 34px;
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .btn-remove:hover {
+    background: #9E2A2B;
+    color: #fff;
   }
 
   .dish-bottom-row {
@@ -346,47 +393,54 @@
 
   .input-with-unit input {
     width: 100%;
-    background: rgba(0, 0, 0, 0.3);
+    background: #FFFFFF;
     border: 1px solid var(--card-border);
     border-radius: var(--radius-sm);
-    padding: 6px 28px 6px 8px;
-    color: #fff;
-    font-size: 12px;
+    padding: 7px 30px 7px 10px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
     text-align: right;
+    font-family: var(--sans);
+    outline: none;
+  }
+  .input-with-unit input:focus {
+    border-color: var(--primary);
   }
 
   .unit-tag {
     position: absolute;
-    right: 8px;
+    right: 9px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--text-dim);
     pointer-events: none;
   }
 
   .btn-add {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px dashed var(--card-border);
+    background: transparent;
+    border: 1px dashed #D1C4B2;
     color: var(--text-muted);
     width: 100%;
-    padding: 9px;
+    padding: 10px;
     border-radius: var(--radius-md);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     transition: all 0.2s;
+    font-family: var(--sans);
   }
 
   .btn-add:hover, .btn-add:active {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border-color: var(--accent-gold);
+    background: #F6EFE3;
+    color: var(--primary);
+    border-color: var(--primary);
   }
 
   /* Bottom Floating Action Bar */
@@ -395,50 +449,78 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(15, 20, 34, 0.95);
+    background: rgba(255, 253, 250, 0.96);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--card-border);
-    padding: 12px 16px;
+    padding: 11px 14px;
     display: flex;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     z-index: 50;
   }
 
   .btn-primary {
     flex: 1;
-    max-width: 240px;
-    background: var(--primary-gradient);
-    border: none;
-    color: #fff;
-    font-size: 14px;
+    max-width: 220px;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #FFFDFA;
+    font-size: 13.5px;
     font-weight: 700;
-    padding: 12px 18px;
+    padding: 11px 16px;
     border-radius: var(--radius-md);
-    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
+    box-shadow: 0 3px 10px rgba(140, 35, 24, 0.22);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition: transform 0.1s;
+    gap: 7px;
+    transition: background-color 0.15s, transform 0.1s;
+    font-family: var(--sans);
   }
-  .btn-primary:active { transform: scale(0.97); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:active { transform: scale(0.98); }
 
   .btn-secondary {
-    background: #1e293b;
+    background: var(--card-inner);
     border: 1px solid var(--card-border);
-    color: #fff;
+    color: var(--text);
     font-size: 13px;
-    font-weight: 600;
-    padding: 12px 16px;
+    font-weight: 700;
+    padding: 11px 14px;
     border-radius: var(--radius-md);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .btn-secondary:hover {
+    background: #EFE7DA;
+    border-color: #CFC2AE;
+  }
+
+  .btn-social-bar {
+    background: #221C18;
+    border: 1px solid #221C18;
+    color: #F6E6C6;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 15px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s;
+    font-family: var(--sans);
+  }
+  .btn-social-bar:hover {
+    background: #332A24;
   }
 
   /* PREVIEW CANVAS & PAPER LAYOUT */
@@ -454,14 +536,15 @@
     align-items: center;
     max-width: 480px;
     margin: 0 auto 12px;
-    background: var(--card-bg);
+    background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
     padding: 8px 12px;
     transition: max-width 0.2s;
+    box-shadow: var(--shadow);
   }
   .format-btn {
-    padding: 6px 14px;
+    padding: 6px 13px;
     border-radius: 20px;
     border: 1px solid var(--card-border);
     background: var(--card-inner);
@@ -470,11 +553,12 @@
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
+    font-family: var(--sans);
   }
   .format-btn.active {
-    background: var(--accent-orange);
-    color: #fff;
-    border-color: var(--accent-orange);
+    background: var(--primary);
+    color: #FFFDFA;
+    border-color: var(--primary);
   }
 
   /* The Paper Sheet (Default A5) */
@@ -485,7 +569,7 @@
     max-width: 480px;
     margin: 0 auto;
     padding: 14px 14px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 12px 32px rgba(34, 28, 24, 0.14); border: 1px solid #E5DCCD;
     border-radius: 6px;
     position: relative;
     font-family: 'Calibri', 'Carlito', 'Candara', 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -1068,44 +1152,43 @@
     size: auto;
     margin: 0;
   }
-  /* Dish Tags & Badges */
+  /* Dish Tags & Badges — Minimalist Italian */
   .dish-tags-row {
     display: flex;
     gap: 6px;
-    margin: 4px 0 8px 0;
+    margin: 2px 0 4px 0;
   }
   .tag-pill {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #94a3b8;
-    border-radius: 12px;
-    padding: 3px 9px;
-    font-size: 10px;
+    background: #FFFFFF;
+    border: 1px solid #E2D9CB;
+    color: var(--text-muted);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.18s;
     user-select: none;
+    font-family: var(--sans);
   }
   .tag-pill:hover {
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: #B9AA96;
+    color: var(--text);
   }
   .tag-pill.active-vege {
-    background: rgba(16, 185, 129, 0.2) !important;
-    border-color: #10b981 !important;
-    color: #34d399 !important;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+    background: #EDF4EE !important;
+    border-color: #3D5A45 !important;
+    color: #2E4735 !important;
   }
   .tag-pill.active-spicy {
-    background: rgba(239, 68, 68, 0.2) !important;
-    border-color: #ef4444 !important;
-    color: #f87171 !important;
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+    background: #FBECEB !important;
+    border-color: #9E2A2B !important;
+    color: #8C2318 !important;
   }
   .tag-pill.active-hit {
-    background: rgba(245, 158, 11, 0.2) !important;
-    border-color: #f59e0b !important;
-    color: #fbbf24 !important;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
+    background: #FBF4E4 !important;
+    border-color: #A67C37 !important;
+    color: #7D5B20 !important;
   }
   .tag-badge-print {
     font-size: 11px;
@@ -1113,13 +1196,13 @@
     margin-left: 4px;
   }
 
-  /* Social & Story Studio Modal */
+  /* Social & Story Studio Modal — Minimalist Italian */
   #social-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(5, 8, 16, 0.86);
+    background: rgba(28, 22, 18, 0.62);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     padding: 14px;
@@ -1133,135 +1216,149 @@
   .social-modal-card {
     width: 100%;
     max-width: 500px;
-    background: #141b2d;
-    border: 1px solid #2b3856;
+    background: #FFFDFA;
+    border: 1px solid #E5DCCD;
     border-radius: 18px;
-    padding: 16px;
+    padding: 18px;
     margin: auto;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    color: #f8fafc;
+    box-shadow: 0 24px 60px rgba(24, 18, 14, 0.25);
+    color: var(--text);
   }
   .social-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .social-modal-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: #fff;
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
   }
   .social-close-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #cbd5e1;
+    background: #F5EFE6;
+    border: 1px solid #E5DCCD;
+    color: var(--text-muted);
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 15px;
+    font-size: 14px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.15s;
   }
   .social-close-btn:hover {
-    background: rgba(239, 68, 68, 0.25);
+    background: #8C2318;
+    border-color: #8C2318;
     color: #fff;
   }
   .social-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 14px;
-    background: #0d1322;
+    background: #EFE8DC;
     padding: 4px;
-    border-radius: 12px;
-    border: 1px solid #232d45;
+    border-radius: 11px;
+    border: 1px solid #E5DCCD;
   }
   .social-tab-btn {
     padding: 9px 10px;
     border: none;
-    border-radius: 9px;
+    border-radius: 8px;
     background: transparent;
-    color: #94a3b8;
+    color: var(--text-muted);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.18s;
+    font-family: var(--sans);
   }
   .social-tab-btn.active {
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);
+    background: #FFFDFA;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(34, 28, 24, 0.08);
   }
   .theme-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 7px;
     margin-bottom: 12px;
   }
   .theme-pill {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 10px;
-    border-radius: 11px;
-    background: #1a233a;
-    border: 1.5px solid #2a3756;
-    color: #e2e8f0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #F8F4EC;
+    border: 1.5px solid #E5DCCD;
+    color: var(--text);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.18s;
     text-align: left;
+    font-family: var(--sans);
   }
   .theme-pill:hover {
-    border-color: #f59e0b;
+    border-color: var(--primary);
   }
   .theme-pill.active {
-    border-color: #f59e0b;
-    background: rgba(245, 158, 11, 0.14);
-    color: #fff;
-    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4);
+    border-color: var(--primary);
+    background: #FFFFFF;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(140, 35, 24, 0.12);
+  }
+  .theme-pill.theme-full {
+    grid-column: span 2;
   }
   .theme-swatch {
     width: 18px;
     height: 18px;
     border-radius: 50%;
     flex-shrink: 0;
-    border: 1.5px solid rgba(255,255,255,0.4);
+    border: 1.5px solid rgba(34, 28, 24, 0.2);
   }
   .story-preview-wrap {
     display: flex;
     justify-content: center;
-    background: #0a0f1c;
-    border: 1px solid #232d45;
+    background: #EFE9DF;
+    border: 1px solid #E5DCCD;
     border-radius: 12px;
-    padding: 10px;
+    padding: 12px;
     margin-bottom: 12px;
   }
   #story-preview-canvas {
     width: 100%;
-    max-width: 245px;
+    max-width: 240px;
     height: auto;
     aspect-ratio: 9 / 16;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(34, 28, 24, 0.18);
   }
   .social-text-area {
     width: 100%;
-    min-height: 270px;
-    background: #0d1322;
-    color: #f1f5f9;
-    border: 1px solid #2a3756;
+    min-height: 260px;
+    background: #F8F4EC;
+    color: var(--text);
+    border: 1px solid #E5DCCD;
     border-radius: 12px;
     padding: 12px;
-    font-family: inherit;
+    font-family: var(--sans);
     font-size: 13px;
     line-height: 1.55;
     resize: vertical;
     margin-bottom: 10px;
+    outline: none;
+  }
+  .social-text-area:focus {
+    border-color: var(--primary);
+    background: #FFFFFF;
   }
   .social-actions-row {
     display: grid;
@@ -1270,7 +1367,7 @@
     margin-top: 8px;
   }
   .btn-viber {
-    background: #7360f2;
+    background: #665CAC;
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -1278,9 +1375,10 @@
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
+    font-family: var(--sans);
   }
   .btn-whatsapp {
-    background: #16a34a;
+    background: #2E7D4F;
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -1288,6 +1386,7 @@
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
+    font-family: var(--sans);
   }
   .social-modal-card .btn-primary {
     width: 100% !important;
@@ -1301,7 +1400,7 @@
     text-align: center;
     font-size: 12px;
     font-weight: 700;
-    color: #34d399;
+    color: var(--accent-green);
     margin-top: 8px;
   }
   @media print {
@@ -1314,7 +1413,7 @@
   <!-- Top Navigation Bar -->
   <header class="header">
     <div class="brand-group">
-      <div class="brand-logo">🍕</div>
+      <div class="brand-logo">PI</div>
       <div>
         <div class="brand-title">PIZZA ITALIA</div>
         <div class="brand-sub">Обедно Меню • A4 / A5</div>
@@ -1346,10 +1445,10 @@
         <div class="week-banner">
           <span id="week-info-label">🗓️ Меню за текущата седмица</span>
           <div style="display: flex; gap: 8px;">
-            <button onclick="clearCurrentDayPrompt()" style="background: none; border: none; color: #ffaa44; font-size: 11px; cursor: pointer; text-decoration: underline;">
+            <button onclick="clearCurrentDayPrompt()" style="background: none; border: none; color: #8A621F; font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline;">
               🗑️ Изчисти деня
             </button>
-            <button onclick="clearCurrentWeekPrompt()" style="background: none; border: none; color: #f4212e; font-size: 11px; cursor: pointer; text-decoration: underline;">
+            <button onclick="clearCurrentWeekPrompt()" style="background: none; border: none; color: #9E2A2B; font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline;">
               🗑️ Нова седмица
             </button>
           </div>
@@ -1368,12 +1467,12 @@
           <button type="button" class="day-pill" data-day="Събота" onclick="selectDay('Събота')">Събота</button>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 10px; padding: 8px 10px; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 8px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-top: 10px; padding: 8px 10px; background: #FAF6EE; border: 1px solid #E5DCCD; border-radius: 10px;">
           <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <span style="font-size: 11px; color: #ffaa44; font-weight: 600;">⚡ Действия за деня:</span>
+            <span style="font-size: 11px; color: #6E6257; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;">⚡ Действия за деня:</span>
             
             <!-- Move current menu to another day -->
-            <select id="move-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #232d45; color: #ffaa44; border-color: #ffaa44; border-radius: 6px; cursor: pointer;" onchange="handleDayTransfer('move', this.value)">
+            <select id="move-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #8C2318; border-color: #D8B4AF; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="handleDayTransfer('move', this.value)">
               <option value="">📦 Премести в друг ден...</option>
               <option value="Понеделник">Премести в Понеделник</option>
               <option value="Вторник">Премести във Вторник</option>
@@ -1384,7 +1483,7 @@
             </select>
 
             <!-- Duplicate current menu to another day -->
-            <select id="copy-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #232d45; color: #a5b4fc; border-color: #6366f1; border-radius: 6px; cursor: pointer;" onchange="handleDayTransfer('copy', this.value)">
+            <select id="copy-to-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #3D5A45; border-color: #C3D4C6; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="handleDayTransfer('copy', this.value)">
               <option value="">📑 Копирай в друг ден...</option>
               <option value="Понеделник">Копирай в Понеделник</option>
               <option value="Вторник">Копирай във Вторник</option>
@@ -1397,7 +1496,7 @@
 
           <!-- Copy from another day -->
           <div>
-            <select id="copy-from-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); border-radius: 6px; cursor: pointer;" onchange="copyMenuFromDay(this.value)">
+            <select id="copy-from-day" class="input-text" style="width: auto; font-size: 11px; padding: 5px 8px; background: #FFFFFF; color: #221C18; border-color: #DED4C5; border-radius: 7px; cursor: pointer; font-weight: 600;" onchange="copyMenuFromDay(this.value)">
               <option value="">📥 Зареди от друг ден...</option>
               <option value="Понеделник">от Понеделник</option>
               <option value="Вторник">от Вторник</option>
@@ -1412,12 +1511,12 @@
         <div class="row-grid-3" style="margin-top: 10px;">
           <div>
             <label class="input-label">Избран ден</label>
-            <input type="text" id="cfg-day" class="input-text" value="Понеделник" readonly style="background: rgba(255, 255, 255, 0.05); color: #fff; cursor: default; font-weight: 600;">
+            <input type="text" id="cfg-day" class="input-text" value="Понеделник" readonly style="background: #F2ECE1; color: #221C18; cursor: default; font-weight: 700;">
           </div>
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
               <label class="input-label" style="margin-bottom: 0;">Дата (по избор)</label>
-              <button type="button" onclick="fillAutoDate()" style="background: none; border: none; color: #ffaa44; font-size: 11px; cursor: pointer; text-decoration: underline; padding: 0;">
+              <button type="button" onclick="fillAutoDate()" style="background: none; border: none; color: #8A621F; font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;">
                 ⚡ Авто-дата
               </button>
             </div>
@@ -1431,19 +1530,19 @@
       </div>
 
       <!-- Sync & Transfer Card (Phone / Laptop) -->
-      <div class="card" style="border: 1px solid #ffaa44; background: rgba(255, 170, 68, 0.05);">
+      <div class="card" style="border: 1px solid #DECAA8; background: #FBF7EE;">
         <div class="card-header" style="cursor: pointer;" onclick="toggleSyncCard()">
-          <span class="card-title" style="color: #ffaa44;">
+          <span class="card-title" style="color: #7D5B20; font-size: 16px;">
             📲 Синхронизация: Телефон ⇄ Лаптоп
           </span>
-          <span id="sync-toggle-icon" style="font-size: 14px; color: #ffaa44;">▼</span>
+          <span id="sync-toggle-icon" style="font-size: 13px; color: #7D5B20;">▼</span>
         </div>
         <div id="sync-card-body">
-          <p style="font-size: 12px; color: #8899a6; margin-bottom: 12px; line-height: 1.4;">
+          <p style="font-size: 12px; color: #6E6257; margin-bottom: 12px; line-height: 1.45;">
             Попълнете менюто на телефона и натиснете <strong>«Копирай линк»</strong>. Отворете линка на лаптопа и менюто ще се зареди готово за печат!
           </p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-            <button class="btn-primary" style="font-size: 12px; padding: 10px; background: #ffaa44; color: #000; font-weight: 700;" onclick="shareMenuLink()">
+            <button class="btn-primary" style="font-size: 12px; padding: 10px; background: #221C18; border-color: #221C18; color: #FFFDFA; font-weight: 700; box-shadow: none;" onclick="shareMenuLink()">
               🔗 Копирай линк за лаптоп
             </button>
             <button class="btn-secondary" style="font-size: 12px; padding: 10px;" onclick="exportMenuJson()">
@@ -1451,7 +1550,7 @@
             </button>
           </div>
           <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
-            <button class="btn-secondary" style="font-size: 12px; padding: 8px; border-color: #38444d;" onclick="importMenuPrompt()">
+            <button class="btn-secondary" style="font-size: 12px; padding: 8px; border-color: #DDD3C2;" onclick="importMenuPrompt()">
               📥 Зареди от код (Импорт)
             </button>
           </div>
@@ -1513,7 +1612,7 @@
     <div id="preview-container">
       <!-- Paper Size Switcher (A5 / A4 / A4 Cover) -->
       <div class="paper-format-bar">
-        <span style="font-size: 13px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #221C18; display: flex; align-items: center; gap: 6px;">
           📄 Формат:
         </span>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -1589,8 +1688,8 @@
     <button class="btn-secondary" onclick="resetDefaults()" title="Зареди примерно меню">
       🔄 Пример
     </button>
-    <button class="btn-secondary" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; font-weight: 700; border: none;" onclick="openSocialModal('story')" title="Стори снимка с теми и текст за Viber / WhatsApp / Facebook">
-      📣 Стори / Viber
+    <button class="btn-social-bar" onclick="openSocialModal('story')" title="Стори снимка с теми и текст за Viber / WhatsApp / Facebook">
+      ✨ Стори / Viber
     </button>
     <button class="btn-primary" onclick="triggerPrint()">
       🖨️ Принтирай
@@ -1617,21 +1716,25 @@
       <!-- TAB 1: STORY THEMES & PREVIEW -->
       <div id="social-panel-story">
         <div class="theme-grid">
-          <button type="button" class="theme-pill" data-theme="dark" onclick="selectStoryTheme('dark')">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #0c101c, #ea580c);"></span>
-            <span>🌙 Модерен тъмен</span>
+          <button type="button" class="theme-pill" data-theme="milano" onclick="selectStoryTheme('milano')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #FAF7F0 55%, #8C2318 55%);"></span>
+            <span>🤍 Милано (Слонова кост)</span>
           </button>
-          <button type="button" class="theme-pill" data-theme="light" onclick="selectStoryTheme('light')">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #faf6ef, #b45309);"></span>
-            <span>☀️ Класически светъл</span>
+          <button type="button" class="theme-pill" data-theme="toscana" onclick="selectStoryTheme('toscana')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #F1EAE0 55%, #3D5A45 55%);"></span>
+            <span>🌿 Тоскана (Маслина)</span>
           </button>
-          <button type="button" class="theme-pill" data-theme="winter" onclick="selectStoryTheme('winter')">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #6b0f1a, #d97706);"></span>
-            <span>🎄 Коледен / Зимен</span>
+          <button type="button" class="theme-pill" data-theme="roma" onclick="selectStoryTheme('roma')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #171311 55%, #CFA862 55%);"></span>
+            <span>🍷 Рома (Еспресо)</span>
           </button>
-          <button type="button" class="theme-pill" data-theme="trattoria" onclick="selectStoryTheme('trattoria')">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #2b1810, #16a34a);"></span>
-            <span>🇮🇹 Тратория</span>
+          <button type="button" class="theme-pill" data-theme="amalfi" onclick="selectStoryTheme('amalfi')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #FFFDF8 55%, #AD4628 55%);"></span>
+            <span>🏛️ Амалфи (Теракота)</span>
+          </button>
+          <button type="button" class="theme-pill theme-full" data-theme="natale" onclick="selectStoryTheme('natale')">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #15231C 55%, #D9B872 55%);"></span>
+            <span>🎄 Натале (Минималистична Коледа)</span>
           </button>
         </div>
 
@@ -1646,7 +1749,7 @@
 
       <!-- TAB 2: VIBER / WHATSAPP / FB TEXT -->
       <div id="social-panel-text" style="display: none;">
-        <p style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">
+        <p style="font-size: 12px; color: #6E6257; margin-bottom: 8px;">
           Готов текст с емоджита за директно изпращане във <strong>Viber</strong>, <strong>WhatsApp</strong> или <strong>Facebook</strong>:
         </p>
         <textarea id="social-text-preview" class="social-text-area"></textarea>
@@ -2572,99 +2675,128 @@
     }
   }
 
-  // --- SOCIAL STUDIO: MULTI-THEME STORY EXPORTER & VIBER / WHATSAPP TEXT ---
-  let currentStoryTheme = localStorage.getItem('pizza_italia_story_theme') || 'dark';
+  // --- SOCIAL STUDIO: MINIMALIST AUTHENTIC ITALIAN STORY THEMES & VIBER/WHATSAPP ---
+  let savedTheme = localStorage.getItem('pizza_italia_story_theme') || 'milano';
 
   const STORY_THEMES = {
-    dark: {
-      bgStops: ['#0c101c', '#121829', '#090d17'],
-      outerBorder: '#c2410c',
-      innerBorder: '#f59e0b',
-      topLabel: '#f59e0b',
-      mainTitle: '#ffffff',
-      subTitle: '#ea580c',
-      subTitleText: 'ОБЕДНО МЕНЮ',
-      badgeBg: '#1e293b',
-      badgeBorder: '#334155',
-      badgeText: '#f8fafc',
-      catTitle: '#f59e0b',
-      catLine: 'rgba(245, 158, 11, 0.4)',
-      itemName: '#ffffff',
-      itemGrams: '#94a3b8',
-      itemPrice: '#38bdf8',
-      itemDesc: '#94a3b8',
-      footerMain: '#f8fafc',
-      footerSub: '#94a3b8',
-      showTricolore: true,
-      snowflakes: false
+    milano: {
+      bgStops: ['#FAF7F0', '#F7F2E8', '#F2EBDD'],
+      outerBorder: '#D8CEBE',
+      innerBorder: '#E7DFD1',
+      topLabel: '#8C7D6B',
+      mainTitle: '#1E1916',
+      subTitle: '#8C2318',
+      subTitleText: 'Обедно меню',
+      badgeBg: '#FFFFFF',
+      badgeBorder: '#DED4C3',
+      badgeText: '#4A4038',
+      catTitle: '#8C2318',
+      catLine: '#DFD5C5',
+      itemName: '#1E1916',
+      itemGrams: '#85786B',
+      itemPrice: '#8C2318',
+      itemDesc: '#6F6358',
+      rowDivider: 'rgba(216, 206, 190, 0.55)',
+      footerMain: '#2B241F',
+      footerSub: '#7B6F63',
+      ornament: 'tricolore',
+      accentColor: '#8C2318'
     },
-    light: {
-      bgStops: ['#fdfbf7', '#f7f1e6', '#efe5d5'],
-      outerBorder: '#8c2d19',
-      innerBorder: '#c89b3c',
-      topLabel: '#9a3412',
-      mainTitle: '#1e1b18',
-      subTitle: '#b91c1c',
-      subTitleText: 'ОБЕДНО МЕНЮ',
-      badgeBg: '#ffffff',
-      badgeBorder: '#d6c7b2',
-      badgeText: '#292524',
-      catTitle: '#9a3412',
-      catLine: 'rgba(154, 52, 18, 0.35)',
-      itemName: '#1c1917',
-      itemGrams: '#78716c',
-      itemPrice: '#b91c1c',
-      itemDesc: '#57534e',
-      footerMain: '#292524',
-      footerSub: '#78716c',
-      showTricolore: true,
-      snowflakes: false
+    toscana: {
+      bgStops: ['#F2ECE1', '#ECE4D6', '#E5DBC9'],
+      outerBorder: '#C7BDA9',
+      innerBorder: '#3D5A45',
+      topLabel: '#5B6B5C',
+      mainTitle: '#212620',
+      subTitle: '#3D5A45',
+      subTitleText: 'Обедно меню',
+      badgeBg: 'rgba(255, 253, 248, 0.8)',
+      badgeBorder: '#C5CEBF',
+      badgeText: '#2F4234',
+      catTitle: '#3D5A45',
+      catLine: 'rgba(61, 90, 69, 0.3)',
+      itemName: '#212620',
+      itemGrams: '#6D7268',
+      itemPrice: '#3D5A45',
+      itemDesc: '#5D6359',
+      rowDivider: 'rgba(61, 90, 69, 0.14)',
+      footerMain: '#283229',
+      footerSub: '#616A60',
+      ornament: 'olive',
+      accentColor: '#3D5A45'
     },
-    winter: {
-      bgStops: ['#4c0a16', '#2c0710', '#13241c'],
-      outerBorder: '#d97706',
-      innerBorder: '#fde68a',
-      topLabel: '#fde68a',
-      mainTitle: '#ffffff',
-      subTitle: '#fbbf24',
-      subTitleText: '❄️ ОБЕДНО МЕНЮ ❄️',
-      badgeBg: 'rgba(255, 255, 255, 0.12)',
-      badgeBorder: '#f59e0b',
-      badgeText: '#fef3c7',
-      catTitle: '#fde68a',
-      catLine: 'rgba(253, 230, 138, 0.45)',
-      itemName: '#ffffff',
-      itemGrams: '#e2e8f0',
-      itemPrice: '#fbbf24',
-      itemDesc: '#cbd5e1',
-      footerMain: '#fef3c7',
-      footerSub: '#d1d5db',
-      showTricolore: false,
-      snowflakes: true
+    roma: {
+      bgStops: ['#1A1513', '#15110F', '#100D0B'],
+      outerBorder: '#46392C',
+      innerBorder: '#CFA862',
+      topLabel: '#CFA862',
+      mainTitle: '#F7F2E8',
+      subTitle: '#CFA862',
+      subTitleText: 'Обедно меню',
+      badgeBg: 'rgba(207, 168, 98, 0.08)',
+      badgeBorder: 'rgba(207, 168, 98, 0.45)',
+      badgeText: '#EAE0CE',
+      catTitle: '#CFA862',
+      catLine: 'rgba(207, 168, 98, 0.35)',
+      itemName: '#F7F2E8',
+      itemGrams: '#9E9284',
+      itemPrice: '#DFBD7C',
+      itemDesc: '#A99C8E',
+      rowDivider: 'rgba(207, 168, 98, 0.14)',
+      footerMain: '#EAE0CE',
+      footerSub: '#9A8E80',
+      ornament: 'tricolore',
+      accentColor: '#CFA862'
     },
-    trattoria: {
-      bgStops: ['#241711', '#1c120d', '#140c08'],
-      outerBorder: '#16a34a',
-      innerBorder: '#d97706',
-      topLabel: '#86efac',
-      mainTitle: '#fef3c7',
-      subTitle: '#f97316',
-      subTitleText: 'ОБЕДНО МЕНЮ',
-      badgeBg: '#322017',
-      badgeBorder: '#b45309',
-      badgeText: '#fef3c7',
-      catTitle: '#fbbf24',
-      catLine: 'rgba(251, 191, 36, 0.38)',
-      itemName: '#fffbeb',
-      itemGrams: '#d6c3b3',
-      itemPrice: '#4ade80',
-      itemDesc: '#c7b2a1',
-      footerMain: '#fef3c7',
-      footerSub: '#c7b2a1',
-      showTricolore: true,
-      snowflakes: false
+    amalfi: {
+      bgStops: ['#FFFDF8', '#FCF8F0', '#F8F0E3'],
+      outerBorder: '#AD4628',
+      innerBorder: '#E5CFC2',
+      topLabel: '#94624F',
+      mainTitle: '#241B17',
+      subTitle: '#AD4628',
+      subTitleText: 'Обедно меню',
+      badgeBg: '#FAF1E8',
+      badgeBorder: '#E6CBB9',
+      badgeText: '#6E3220',
+      catTitle: '#AD4628',
+      catLine: 'rgba(173, 70, 40, 0.28)',
+      itemName: '#241B17',
+      itemGrams: '#8A766B',
+      itemPrice: '#AD4628',
+      itemDesc: '#6E5E55',
+      rowDivider: 'rgba(173, 70, 40, 0.13)',
+      footerMain: '#2C211C',
+      footerSub: '#7E6B60',
+      ornament: 'tricolore',
+      accentColor: '#AD4628'
+    },
+    natale: {
+      bgStops: ['#16261E', '#111E18', '#0D1712'],
+      outerBorder: '#3B5445',
+      innerBorder: '#D9B872',
+      topLabel: '#D9B872',
+      mainTitle: '#FAF5EA',
+      subTitle: '#D9B872',
+      subTitleText: 'Празнично обедно меню',
+      badgeBg: 'rgba(217, 184, 114, 0.1)',
+      badgeBorder: 'rgba(217, 184, 114, 0.45)',
+      badgeText: '#F5E7C6',
+      catTitle: '#D9B872',
+      catLine: 'rgba(217, 184, 114, 0.35)',
+      itemName: '#FAF5EA',
+      itemGrams: '#A6B5AC',
+      itemPrice: '#E6C884',
+      itemDesc: '#B4C2B9',
+      rowDivider: 'rgba(217, 184, 114, 0.15)',
+      footerMain: '#F2E5C6',
+      footerSub: '#9FB0A5',
+      ornament: 'natale',
+      accentColor: '#D9B872'
     }
   };
+
+  let currentStoryTheme = STORY_THEMES[savedTheme] ? savedTheme : 'milano';
 
   function openSocialModal(defaultTab = 'story') {
     syncInputsToMenu();
@@ -2740,52 +2872,70 @@
     return currentY;
   }
 
-  function drawSnowflakeDecor(ctx) {
-    const flakes = [
-      { x: 110, y: 120, r: 22, a: 0.25 },
-      { x: 965, y: 130, r: 26, a: 0.25 },
-      { x: 145, y: 260, r: 14, a: 0.18 },
-      { x: 930, y: 270, r: 16, a: 0.18 },
-      { x: 105, y: 1710, r: 24, a: 0.22 },
-      { x: 970, y: 1720, r: 22, a: 0.22 },
-      { x: 240, y: 1780, r: 12, a: 0.16 },
-      { x: 840, y: 1780, r: 12, a: 0.16 }
-    ];
+  function drawMinimalOrnament(ctx, type, accentColor) {
     ctx.save();
-    flakes.forEach(f => {
-      ctx.save();
-      ctx.translate(f.x, f.y);
-      ctx.strokeStyle = `rgba(254, 243, 199, ${f.a})`;
-      ctx.lineWidth = 2.5;
-      for (let i = 0; i < 6; i++) {
-        ctx.rotate(Math.PI / 3);
+    if (type === 'tricolore') {
+      // Subtle centered Italian tricolore hairline mark (96px wide)
+      const w = 32;
+      const startX = 540 - (w * 1.5);
+      const y = 96;
+      ctx.fillStyle = '#3D5A45';
+      ctx.fillRect(startX, y, w, 4);
+      ctx.fillStyle = '#EAE2D6';
+      ctx.fillRect(startX + w, y, w, 4);
+      ctx.fillStyle = '#8C2318';
+      ctx.fillRect(startX + w * 2, y, w, 4);
+    } else if (type === 'olive') {
+      // Delicate minimalist olive branch sprig centered at top
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(485, 102);
+      ctx.quadraticCurveTo(540, 94, 595, 102);
+      ctx.stroke();
+      const leaves = [
+        [508, 97, -0.5], [528, 95, -0.35], [552, 95, 0.35], [572, 97, 0.5]
+      ];
+      ctx.fillStyle = accentColor;
+      leaves.forEach(([lx, ly, rot]) => {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(rot);
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -f.r);
-        ctx.moveTo(0, -f.r * 0.55);
-        ctx.lineTo(f.r * 0.28, -f.r * 0.8);
-        ctx.moveTo(0, -f.r * 0.55);
-        ctx.lineTo(-f.r * 0.28, -f.r * 0.8);
+        ctx.ellipse(0, -6, 4.5, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    } else if (type === 'natale') {
+      // Minimalist 8-point champagne gold star centered at top + whisper-soft snow dots
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 2;
+      const cx = 540, cy = 98;
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI) / 4;
+        const r = (i % 2 === 0) ? 18 : 10;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
         ctx.stroke();
       }
-      ctx.restore();
-    });
-    // Subtle golden sparkle dots
-    const stars = [
-      [210, 95], [870, 95], [170, 195], [905, 195],
-      [95, 620], [985, 680], [95, 1250], [985, 1310]
-    ];
-    stars.forEach(([sx, sy]) => {
-      ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
-      ctx.beginPath();
-      ctx.arc(sx, sy, 4, 0, Math.PI * 2);
-      ctx.fill();
-    });
+      // Subtle minimalist corner snow dots
+      const dots = [
+        [120, 125, 3], [960, 130, 3], [160, 210, 2], [920, 215, 2],
+        [115, 1740, 2.5], [965, 1745, 2.5], [200, 1790, 2], [880, 1790, 2]
+      ];
+      ctx.fillStyle = 'rgba(217, 184, 114, 0.4)';
+      dots.forEach(([dx, dy, dr]) => {
+        ctx.beginPath();
+        ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
     ctx.restore();
   }
 
   function renderStoryToCanvas(canvas, themeId) {
-    const t = STORY_THEMES[themeId] || STORY_THEMES.dark;
+    const t = STORY_THEMES[themeId] || STORY_THEMES.milano;
     canvas.width = 1080;
     canvas.height = 1920;
     const ctx = canvas.getContext('2d');
@@ -2798,75 +2948,59 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 1080, 1920);
 
-    // Decorative Borders
+    // Whisper-thin Editorial Double Frame
     ctx.strokeStyle = t.outerBorder;
-    ctx.lineWidth = 6;
-    ctx.strokeRect(36, 36, 1080 - 72, 1920 - 72);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(46, 46, 1080 - 92, 1920 - 92);
 
     ctx.strokeStyle = t.innerBorder;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(48, 48, 1080 - 96, 1920 - 96);
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(58, 58, 1080 - 116, 1920 - 116);
 
-    // Top accent bar
-    const segW = (1080 - 96) / 3;
-    if (t.showTricolore) {
-      ctx.fillStyle = '#009246';
-      ctx.fillRect(48, 48, segW, 9);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(48 + segW, 48, segW, 9);
-      ctx.fillStyle = '#ce2b37';
-      ctx.fillRect(48 + 2 * segW, 48, segW, 9);
-    } else {
-      // Festive gold & crimson ribbon bar
-      ctx.fillStyle = '#d97706';
-      ctx.fillRect(48, 48, 1080 - 96, 9);
-    }
+    // Top minimalist ornament
+    drawMinimalOrnament(ctx, t.ornament, t.accentColor);
 
-    if (t.snowflakes) {
-      drawSnowflakeDecor(ctx);
-    }
-
-    // Header Texts
+    // Editorial Header
     ctx.textAlign = 'center';
 
-    ctx.font = 'bold 22px "Carlito", sans-serif';
+    ctx.font = '600 19px "Carlito", sans-serif';
     ctx.fillStyle = t.topLabel;
-    ctx.fillText('ТРАДИЦИОННА ИТАЛИАНСКА КУХНЯ', 540, 118);
+    ctx.fillText('Т Р А Д И Ц И О Н Н А   И Т А Л И А Н С К А   К У Х Н Я', 540, 146);
 
-    ctx.font = '900 66px "Carlito", sans-serif';
+    ctx.font = '700 78px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = t.mainTitle;
-    ctx.fillText('PIZZA ITALIA', 540, 188);
+    ctx.fillText('PIZZA ITALIA', 540, 228);
 
-    ctx.font = '700 35px "Carlito", sans-serif';
+    ctx.font = 'italic 600 38px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = t.subTitle;
-    ctx.fillText(t.subTitleText, 540, 238);
+    ctx.fillText(t.subTitleText, 540, 276);
 
-    // Day & time badge
+    // Refined Day & Time Pill
     const day = menu.day || currentActiveDay;
     const date = menu.date || '';
     const time = menu.time || '11:30 – 14:30 ч.';
-    const badgeText = (date ? `${day}, ${date}` : day) + (time ? ` • ${time}` : '');
+    const badgeText = (date ? `${day}, ${date}` : day) + (time ? `  •  ${time}` : '');
 
-    ctx.font = 'bold 24px "Carlito", sans-serif';
-    const badgeW = Math.min(860, ctx.measureText(badgeText).width + 64);
+    ctx.font = '600 22px "Carlito", sans-serif';
+    const badgeW = Math.min(820, ctx.measureText(badgeText).width + 68);
     ctx.fillStyle = t.badgeBg;
     ctx.beginPath();
-    ctx.roundRect(540 - badgeW / 2, 268, badgeW, 48, 24);
+    ctx.roundRect(540 - badgeW / 2, 306, badgeW, 46, 23);
     ctx.fill();
     ctx.strokeStyle = t.badgeBorder;
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
     ctx.fillStyle = t.badgeText;
-    ctx.fillText(badgeText, 540, 300);
+    ctx.fillText(badgeText, 540, 336);
 
-    // Render Categories
-    let currentY = 385;
+    // Render Categories (Clean editorial typography, no loud emojis)
+    let currentY = 435;
     const catTitles = {
-      soups: '🍲 СУПИ',
-      salads: '🥗 САЛАТИ',
-      mains: '🍝 ОСНОВНИ ЯСТИЯ',
-      pizzas: '🍕 ПИЦИ'
+      soups: 'С У П И',
+      salads: 'С А Л А Т И',
+      mains: 'О С Н О В Н И   Я С Т И Я',
+      pizzas: 'П И Ц И'
     };
 
     let hasAnyDish = false;
@@ -2876,81 +3010,102 @@
       if (items.length === 0) return;
       hasAnyDish = true;
 
-      // Category Header
+      // Category Title with flanked minimalist hairlines
       ctx.textAlign = 'center';
-      ctx.font = '900 31px "Carlito", sans-serif';
+      ctx.font = '700 23px "Carlito", sans-serif';
       ctx.fillStyle = t.catTitle;
-      ctx.fillText(catTitles[cat], 540, currentY);
+      const titleText = catTitles[cat];
+      ctx.fillText(titleText, 540, currentY);
 
+      const tw = ctx.measureText(titleText).width;
       ctx.strokeStyle = t.catLine;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(350, currentY + 13);
-      ctx.lineTo(730, currentY + 13);
+      ctx.moveTo(110, currentY - 7);
+      ctx.lineTo(540 - tw / 2 - 26, currentY - 7);
+      ctx.moveTo(540 + tw / 2 + 26, currentY - 7);
+      ctx.lineTo(970, currentY - 7);
       ctx.stroke();
 
-      currentY += 56;
+      currentY += 58;
 
-      items.forEach(item => {
+      items.forEach((item, idx) => {
         let tagStr = '';
         if (item.tag === 'vege') tagStr = ' 🌱';
         else if (item.tag === 'spicy') tagStr = ' 🌶️';
-        else if (item.tag === 'hit') tagStr = ' ⭐';
+        else if (item.tag === 'hit') tagStr = ' ★';
 
-        // Grams (Right column: 855px)
+        // Grams (Right column: 845px)
         if (item.grams) {
           ctx.textAlign = 'right';
-          ctx.font = 'italic 22px "Carlito", sans-serif';
+          ctx.font = 'italic 22px "Cormorant Garamond", Georgia, serif';
           ctx.fillStyle = t.itemGrams;
-          ctx.fillText(item.grams + ' гр', 855, currentY);
+          ctx.fillText(item.grams + ' гр', 845, currentY);
         }
 
-        // Price (Right column: 990px)
+        // Price (Right column: 970px)
         if (item.price) {
           ctx.textAlign = 'right';
-          ctx.font = '900 29px "Carlito", sans-serif';
+          ctx.font = '700 29px "Carlito", sans-serif';
           ctx.fillStyle = t.itemPrice;
-          ctx.fillText(item.price + ' €', 990, currentY);
+          ctx.fillText(item.price + ' €', 970, currentY);
         }
 
-        // Item Name (Left side with clean wrapping up to 645px so it never hits grams)
+        // Item Name (Left side: 110px, maxWidth 610px)
         ctx.textAlign = 'left';
-        ctx.font = 'bold 28px "Carlito", sans-serif';
+        ctx.font = '700 28px "Carlito", sans-serif';
         ctx.fillStyle = t.itemName;
         const nameText = item.name + tagStr;
-        const endNameY = drawWrappedText(ctx, nameText, 90, currentY, 645, 34);
+        const endNameY = drawWrappedText(ctx, nameText, 110, currentY, 610, 35);
         currentY = endNameY;
 
-        // Description line below if present
+        // Description line below
         if (item.desc) {
-          currentY += 28;
+          currentY += 27;
           ctx.textAlign = 'left';
-          ctx.font = '20px "Carlito", sans-serif';
+          ctx.font = 'italic 22px "Cormorant Garamond", Georgia, serif';
           ctx.fillStyle = t.itemDesc;
-          currentY = drawWrappedText(ctx, item.desc, 92, currentY, 760, 26);
+          currentY = drawWrappedText(ctx, item.desc, 110, currentY, 720, 26);
         }
 
-        currentY += 54;
+        // Subtle hairline between items in same category
+        if (idx < items.length - 1) {
+          ctx.strokeStyle = t.rowDivider;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(110, currentY + 22);
+          ctx.lineTo(970, currentY + 22);
+          ctx.stroke();
+        }
+
+        currentY += 56;
       });
 
-      currentY += 24;
+      currentY += 32;
     });
 
     if (!hasAnyDish) {
       ctx.textAlign = 'center';
-      ctx.font = 'italic 28px "Carlito", sans-serif';
+      ctx.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
       ctx.fillStyle = t.itemDesc;
       ctx.fillText('Попълнете ястия в редактора, за да се появят тук', 540, 920);
     }
 
-    // Footer at bottom
+    // Minimalist Footer
+    ctx.strokeStyle = t.catLine;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(320, 1775);
+    ctx.lineTo(760, 1775);
+    ctx.stroke();
+
     ctx.textAlign = 'center';
-    ctx.font = 'bold 23px "Carlito", sans-serif';
+    ctx.font = '700 22px "Carlito", sans-serif';
     ctx.fillStyle = t.footerMain;
-    ctx.fillText('Пицария "Италия" • Петте кьошета, бул. "Ген. Скобелев" 46, София', 540, 1818);
-    ctx.font = '19px "Carlito", sans-serif';
+    ctx.fillText('Пицария „Италия“  •  бул. „Ген. Скобелев“ 46, София', 540, 1815);
+    ctx.font = 'italic 23px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = t.footerSub;
-    ctx.fillText('Всички ястия се приготвят на място с оригинални италиански продукти. • Добър апетит!', 540, 1852);
+    ctx.fillText('Приготвено на място с оригинални италиански продукти • Добър апетит!', 540, 1850);
   }
 
   // Export Instagram & Facebook Story Image (1080 x 1920 HD)
