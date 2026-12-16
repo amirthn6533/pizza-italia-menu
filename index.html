@@ -1211,6 +1211,219 @@
     size: auto;
     margin: 0;
   }
+
+  /* === CLASSIC ITALIAN B&W PRINT SHEET UPGRADE === */
+  .a5-inner-frame {
+    border: 1.8px solid #181818 !important;
+    padding: 3.5px !important;
+    position: relative;
+  }
+  .a5-inner-border {
+    border: 0.8px solid #444 !important;
+    position: relative;
+  }
+  .corner-mark {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-color: #181818;
+    border-style: solid;
+    pointer-events: none;
+  }
+  .cm-tl { top: 3px; left: 3px; border-width: 1.2px 0 0 1.2px; }
+  .cm-tr { top: 3px; right: 3px; border-width: 1.2px 1.2px 0 0; }
+  .cm-bl { bottom: 3px; left: 3px; border-width: 0 0 1.2px 1.2px; }
+  .cm-br { bottom: 3px; right: 3px; border-width: 0 1.2px 1.2px 0; }
+
+  .menu-header-print {
+    text-align: center;
+    border-bottom: none !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 4px !important;
+  }
+  .menu-top-label {
+    font-family: 'Carlito', Arial, sans-serif !important;
+    font-size: 9px !important;
+    letter-spacing: 2.6px !important;
+    color: #444 !important;
+    font-weight: 700 !important;
+    margin-bottom: 1px;
+  }
+  .menu-main-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+    font-size: 27px !important;
+    font-weight: 700 !important;
+    letter-spacing: 3.5px !important;
+    color: #111 !important;
+    line-height: 1.05 !important;
+    margin: 2px 0 1px 0 !important;
+  }
+  .menu-sub-title {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+    font-size: 15px !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    letter-spacing: 1.2px !important;
+    color: #2c2c2c !important;
+    margin-bottom: 6px !important;
+  }
+  .menu-meta-badge {
+    display: inline-block !important;
+    border: none !important;
+    border-top: 0.75px solid #555 !important;
+    border-bottom: 0.75px solid #555 !important;
+    padding: 3px 16px !important;
+    font-family: 'Carlito', Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    color: #1a1a1a !important;
+    text-transform: uppercase;
+  }
+
+  /* Flanked Hairline Section Titles (────  СУПИ  ────) */
+  .section-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    border-bottom: none !important;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2.8px !important;
+    color: #111 !important;
+    padding-bottom: 0 !important;
+    margin-top: 4px !important;
+    margin-bottom: 5px !important;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 0.75px;
+    background: #666;
+  }
+
+  /* Refined dish rows */
+  .menu-dots {
+    border-bottom: 1px dotted #777 !important;
+  }
+  .menu-item-grams {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    color: #444 !important;
+  }
+  .menu-desc-print {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    color: #333 !important;
+  }
+
+  /* Professional Italian Footer */
+  .menu-footer-print {
+    border-top: none !important;
+    padding-top: 4px !important;
+    text-align: center;
+    color: #2a2a2a !important;
+  }
+  .footer-ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    color: #444;
+    font-size: 8px;
+    line-height: 1;
+  }
+  .footer-ornament-line::before,
+  .footer-ornament-line::after {
+    content: '';
+    flex: 1;
+    height: 0.75px;
+    background: #777;
+  }
+  .footer-address {
+    font-family: 'Carlito', Arial, sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.4px;
+    color: #1a1a1a;
+  }
+  .footer-motto {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 11px;
+    color: #444;
+    margin-top: 1px;
+  }
+
+  /* Ensure zero heavy bottom borders on header & section titles across ALL formats */
+  .format-cover-screen .menu-header-print,
+  .format-a4-screen .menu-header-print,
+  body.is-print-a4 .menu-header-print,
+  body.is-print-a4-cover .menu-header-print,
+  .format-cover-screen .section-title,
+  .format-a4-screen .section-title,
+  body.is-print-a4 .section-title,
+  body.is-print-a4-cover .section-title {
+    border-bottom: none !important;
+  }
+
+  /* Tuned sizing for A4 COVER (152mm x 175mm folder window) */
+  .format-cover-screen .menu-main-title,
+  body.is-print-a4-cover .menu-main-title {
+    font-size: 22px !important;
+    letter-spacing: 3px !important;
+  }
+  .format-cover-screen .menu-sub-title,
+  body.is-print-a4-cover .menu-sub-title {
+    font-size: 13px !important;
+    margin-bottom: 3px !important;
+  }
+  .format-cover-screen .menu-meta-badge,
+  body.is-print-a4-cover .menu-meta-badge {
+    font-size: 9.5px !important;
+    padding: 2px 12px !important;
+  }
+  .format-cover-screen .section-title,
+  body.is-print-a4-cover .section-title {
+    font-size: 14.5px !important;
+    letter-spacing: 2.4px !important;
+    margin-top: 2px !important;
+    margin-bottom: 3px !important;
+  }
+  .format-cover-screen .footer-address,
+  body.is-print-a4-cover .footer-address {
+    font-size: 9px !important;
+  }
+  .format-cover-screen .footer-motto,
+  body.is-print-a4-cover .footer-motto {
+    font-size: 10.5px !important;
+  }
+
+  /* Tuned sizing for Full A4 */
+  .format-a4-screen .menu-main-title,
+  body.is-print-a4 .menu-main-title {
+    font-size: 36px !important;
+    letter-spacing: 4.5px !important;
+  }
+  .format-a4-screen .menu-sub-title,
+  body.is-print-a4 .menu-sub-title {
+    font-size: 19px !important;
+  }
+  .format-a4-screen .section-title,
+  body.is-print-a4 .section-title {
+    font-size: 18px !important;
+    letter-spacing: 3.2px !important;
+  }
+  .format-a4-screen .footer-address,
+  body.is-print-a4 .footer-address {
+    font-size: 11px !important;
+  }
+  .format-a4-screen .footer-motto,
+  body.is-print-a4 .footer-motto {
+    font-size: 13px !important;
+  }
+
   /* Dish Tags & Badges — Minimalist Italian */
   .dish-tags-row {
     display: flex;
@@ -1775,6 +1988,10 @@
       <div class="a5-paper" id="print-paper-sheet">
         <div class="a5-inner-frame">
           <div class="a5-inner-border">
+            <span class="corner-mark cm-tl"></span>
+            <span class="corner-mark cm-tr"></span>
+            <span class="corner-mark cm-bl"></span>
+            <span class="corner-mark cm-br"></span>
             
             <!-- Header -->
             <div class="menu-header-print">
@@ -1785,33 +2002,34 @@
             </div>
 
             <!-- Soups Section -->
-            <div class="menu-section">
-              <div class="section-title">~ СУПИ ~</div>
+            <div class="menu-section" id="print-sec-soups">
+              <div class="section-title">СУПИ</div>
               <div id="print-soups-list"></div>
             </div>
 
             <!-- Salads Section -->
-            <div class="menu-section">
-              <div class="section-title">~ САЛАТИ ~</div>
+            <div class="menu-section" id="print-sec-salads">
+              <div class="section-title">САЛАТИ</div>
               <div id="print-salads-list"></div>
             </div>
 
-                        <!-- Mains Section -->
-            <div class="menu-section">
-              <div class="section-title">~ ОСНОВНИ ЯСТИЯ ~</div>
+            <!-- Mains Section -->
+            <div class="menu-section" id="print-sec-mains">
+              <div class="section-title">ОСНОВНИ ЯСТИЯ</div>
               <div id="print-mains-list"></div>
             </div>
 
             <!-- Pizzas Section -->
-            <div class="menu-section">
-              <div class="section-title">~ ПИЦИ ~</div>
+            <div class="menu-section" id="print-sec-pizzas">
+              <div class="section-title">ПИЦИ</div>
               <div id="print-pizzas-list"></div>
             </div>
 
             <!-- Footer -->
             <div class="menu-footer-print">
-              <div><strong>Пицария "Италия"</strong> • Петте кьошета, бул. "Ген. Скобелев" 46, София</div>
-              <div style="margin-top: 2px;">Всички ястия се приготвят на място с оригинални италиански продукти. • <em>Добър апетит!</em></div>
+              <div class="footer-ornament-line"><span>✦</span></div>
+              <div class="footer-address"><strong>Пицария „Италия“</strong> &nbsp;•&nbsp; Петте кьошета, бул. „Ген. Скобелев“ 46, София</div>
+              <div class="footer-motto">Всички ястия се приготвят на място с оригинални италиански продукти &nbsp;•&nbsp; Добър апетит!</div>
             </div>
 
           </div>
@@ -2055,7 +2273,16 @@
   }
 
   function populateDatalists() {
+    const anyDishInMenu = ['soups', 'salads', 'mains', 'pizzas'].some(c =>
+      (menu[c] || []).some(it => it && it.name && it.name.trim() !== '')
+    );
+
     ['soups', 'salads', 'mains', 'pizzas'].forEach(cat => {
+      const secEl = document.getElementById('print-sec-' + cat);
+      const validCount = (menu[cat] || []).filter(item => item.name && item.name.trim() !== '').length;
+      if (secEl) {
+        secEl.style.display = (anyDishInMenu && validCount === 0) ? 'none' : 'block';
+      }
       const dl = document.getElementById('datalist-' + cat);
       if (dl) {
         const list = getDishesList(cat);
